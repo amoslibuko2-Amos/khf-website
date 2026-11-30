@@ -79,14 +79,14 @@ export const players = [
 // ----------------------------------------------------------------------------
 export const standings = {
   'premier-men': [
-    { pos: 1,  club: 'gsu-men',         team: 'GSU',          p: 3, w: 3, d: 0, l: 0, gf: 80, ga: 67,  gd: 13,  pts: 6 },
-    { pos: 2,  club: 'ulinzi-men',      team: 'ULINZI',       p: 2, w: 2, d: 0, l: 0, gf: 79, ga: 38,  gd: 41,  pts: 4 },
-    { pos: 3,  club: 'equity-men',      team: 'EQUITY',       p: 2, w: 2, d: 0, l: 0, gf: 62, ga: 33,  gd: 29,  pts: 4 },
+    { pos: 1,  club: 'gsu-men',         team: 'GSU',          p: 4, w: 4, d: 0, l: 0, gf: 108, ga: 94,  gd: 14,  pts: 8 },
+    { pos: 2,  club: 'ulinzi-men',      team: 'ULINZI',       p: 3, w: 3, d: 0, l: 0, gf: 111, ga: 69,  gd: 42,  pts: 6 },
+    { pos: 3,  club: 'equity-men',      team: 'EQUITY',       p: 3, w: 3, d: 0, l: 0, gf: 92, ga: 56,  gd: 36,  pts: 6 },
     { pos: 4,  club: 'black-mamba-men', team: 'BLACK MAMBA',  p: 2, w: 2, d: 0, l: 0, gf: 50, ga: 33,  gd: 17,  pts: 4 },
-    { pos: 5,  club: 'ku-men',          team: 'KU',           p: 2, w: 1, d: 0, l: 1, gf: 43, ga: 41,  gd: 2,  pts: 2 },
+    { pos: 5,  club: 'ku-men',          team: 'KU',           p: 3, w: 1, d: 1, l: 1, gf: 66, ga: 64,  gd: 2,  pts: 3 },
     { pos: 6,  club: 'ncpb-men',        team: 'NCPB',         p: 1, w: 1, d: 0, l: 0, gf: 32, ga: 21,  gd: 11,  pts: 2 },
-    { pos: 7,  club: 'strathmore-men',  team: 'STRATHMORE',   p: 0, w: 0, d: 0, l: 0, gf: 0,  ga: 0,   gd: 0,   pts: 0 },
-    { pos: 8,  club: 'daystar-men',     team: 'DAYSTAR',      p: 1, w: 0, d: 0, l: 1, gf: 28, ga: 29,  gd: -1,  pts: 0 },
+    { pos: 8,  club: 'daystar-men',     team: 'DAYSTAR',      p: 3, w: 0, d: 1, l: 2, gf: 82, ga: 84,  gd: -2,  pts: 1 },
+    { pos: 7,  club: 'strathmore-men',  team: 'STRATHMORE',   p: 2, w: 0, d: 0, l: 2, gf: 50,  ga: 58,   gd: -8,   pts: 0 },
     { pos: 9, club: 'lions-men',       team: 'LIONS',        p: 2, w: 0, d: 0, l: 2, gf: 37, ga: 48,  gd: -11, pts: 0 },
     { pos: 10,  club: 'thika-men',       team: 'THIKA COMBAT', p: 0, w: 0, d: 0, l: 0, gf: 0,  ga: 0,   gd: -15,   pts: 0 },
     { pos: 11, club: 'kisiwa-men',      team: 'KISIWA N P',   p: 2, w: 0, d: 0, l: 2, gf: 37, ga: 58,  gd: -21, pts: 0 },
