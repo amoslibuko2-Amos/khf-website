@@ -187,7 +187,7 @@ header {
   backdrop-filter: blur(10px);
 }
 
-/* Kenyan flag stripe */
+/* Kenyan flag stripe - RED REMAINS */
 header::after {
   content: "";
   position: absolute;
@@ -232,7 +232,7 @@ header button {
 
 /* =========================================
    HOMEPAGE HERO SLIDESHOW
-   Slightly brighter and clearer
+   Natural brightness
 ========================================= */
 
 main > section:has(.hero-slide) {
@@ -243,26 +243,26 @@ main > section:has(.hero-slide) {
   background: #111111;
 }
 
-/* Slight brightness adjustment */
+/* Slight light adjustment */
 .hero-slide {
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
 
-  filter: brightness(1.12) contrast(1.06) saturate(1.08);
+  filter: brightness(1.06) contrast(1.05) saturate(1.05);
 
   transform: scale(1.02);
   will-change: opacity;
   transition: opacity 1.5s ease-in-out;
 }
 
-/* Soft overlay - does not hide the photos */
+/* Balanced dark overlay */
 main > section:has(.hero-slide) > div:nth-child(2) {
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.52) 0%,
-    rgba(0, 0, 0, 0.30) 50%,
-    rgba(0, 0, 0, 0.12) 100%
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.38) 50%,
+    rgba(0, 0, 0, 0.18) 100%
   ) !important;
 }
 
@@ -272,13 +272,13 @@ main > section:has(.hero-slide) h1 {
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
 }
 
-/* Homepage text */
+/* Homepage paragraph */
 main > section:has(.hero-slide) p {
   color: #ffffff !important;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* Hero buttons */
+/* Homepage buttons */
 main > section:has(.hero-slide) a {
   position: relative;
   z-index: 2;
@@ -296,7 +296,7 @@ main > section:has(.hero-slide) a {
 
   .hero-slide {
     background-position: center center !important;
-    filter: brightness(1.10) contrast(1.05) saturate(1.05);
+    filter: brightness(1.04) contrast(1.04) saturate(1.04);
   }
 
   .section-title {
