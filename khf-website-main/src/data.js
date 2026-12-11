@@ -43,6 +43,12 @@ export const clubs = [
 // `comp` is a competition slug. `home` / `away` are club slugs ('TBD' = not set).
 // ----------------------------------------------------------------------------
 export const fixtures = [
+{ id: 'KHF-008', comp: 'premier-women', round: 'First leg', home: 'KISIWA-NP', away: 'ULINZI-SHARKS', date: '2026-11-15', time: '09:00', venue: 'NYAYO', status: 'Completed', homeScore: 15, awayScore: 0 },
+{ id: 'KHF-009', comp: 'premier-men', round: 'First leg', home: 'RANGERS-men', away: 'GSU-men', date: '2026-11-15', time: '10:30', venue: 'NYAYO', status: 'Completed', homeScore: 24, awayScore: 36 },
+{ id: 'KHF-010', comp: 'premier-men', round: 'First leg', home: 'KISIWA-NP-men', away: 'EQUITY-men', date: '2026-11-15', time: '12:00', venue: 'NYAYO', status: 'Completed', homeScore: 16, awayScore: 26 },
+{ id: 'KHF-011', comp: 'premier-women', round: 'First leg', home: 'NCPB-women', away: 'NYS-women', date: '2026-11-15', time: '13:30', venue: 'NYAYO', status: 'Completed', homeScore: 46, awayScore: 24 },
+{ id: 'KHF-012', comp: 'premier-men', round: 'First leg', home: 'RANGERS-men', away: 'ULINZI-men', date: '2026-11-15', time: '15:00', venue: 'NYAYO', status: 'Completed', homeScore: 19, awayScore: 52 },
+  
   { id: 'KHF-001', comp: 'premier-women', round: 'First leg', home: 'DAYSTAR-women', away: 'JKUAT-women',    date: '2026-11-28', time: '13:30', venue: 'KALOLENI', status: 'Completed',homeScore: 37, awayScore: 21}, // TODO: confirm home team & status
   { id: 'KHF-002', comp: 'premier-men',   round: 'First leg', home: 'DAYSTAR-men',   away: 'ULINZI-men',     date: '2026-11-28', time: '15:00', venue: 'KALOLENI', status: 'Completed',homeScore: 31, awayScore: 32}, // TODO: confirm home team
   { id: 'KHF-003', comp: 'premier-men',   round: 'First leg', home: 'GSU-men',       away: 'STRATHMORE', date: '2026-11-28', time: '16:30', venue: 'KALOLENI', status: 'Completed',homeScore: 28, awayScore: 27 }, // TODO: confirm home team
