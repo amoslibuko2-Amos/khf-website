@@ -43,6 +43,22 @@ export const clubs = [
 // `comp` is a competition slug. `home` / `away` are club slugs ('TBD' = not set).
 // ----------------------------------------------------------------------------
 export const fixtures = [
+
+{ id: 'KHF-019', comp: 'premier-women', round: 'First leg', home: 'KISII-UNIVERSITY-women', away: 'THIKA-COMBATQUEENS', date: '2026-10-31', time: '13:30', venue: 'NYAYO', status:'Completed', homeScore: 15, awayScore: 0 },
+{ id: 'KHF-020', comp: 'premier-men', round: 'First leg', home: 'LIONS-men', away: 'BLACK-MAMBA-men', date: '2026-10-31', time: '15:00', venue: 'NYAYO', status: 'Completed', homeScore: 15, awayScore: 24 },
+{ id: 'KHF-021', comp: 'premier-men', round: 'First leg', home: 'GSU-men', away: 'THIKA-COMBAT-men', date: '2026-10-31', time: '16:30', venue: 'NYAYO', status: 'Completed', homeScore: 15, awayScore: 0 },
+  
+{ id: 'KHF-022', comp: 'premier-women', round: 'First leg', home: 'DAYSTAR-women', away: 'KISII-UNIVERSITY-women', date: '2026-11-01', time: '13:30', venue: 'NYAYO', status: 'Completed', homeScore: 37, awayScore: 13 },
+{ id: 'KHF-023', comp: 'premier-men', round: 'First leg', home: 'GSU-men', away: 'DAYSTAR-men', date: '2026-11-01', time: '15:00', venue: 'NYAYO', status: 'Completed', homeScore: 29, awayScore: 28 },
+{ id: 'KHF-024', comp: 'premier-men', round: 'First leg', home: 'LIONS-men', away: 'KU-HYBRID-men', date: '2026-11-01', time: '16:30', venue: 'NYAYO', status: 'Completed', homeScore: 22, awayScore: 24 },
+  
+{ id: 'KHF-013', comp: 'premier-women', round: 'First leg', home: 'KISIWA-NP-women', away: 'NYS-women', date: '2026-11-14', time: '09:00', venue: 'NYAYO', status: 'Awarded Walk-over', homeScore: 44, awayScore: 20 },
+{ id: 'KHF-014', comp: 'premier-men', round: 'First leg', home: 'RANGERS-men', away: 'EQUITY-men', date: '2026-11-14', time: '10:30', venue: 'NYAYO', status: 'Completed', homeScore: 17, awayScore: 36 },
+{ id: 'KHF-015', comp: 'premier-women', round: 'First leg', home: 'JKUAT-women', away: 'NAIROBI-WATER-women', date: '2026-11-14', time: '12:00', venue: 'NYAYO', status: 'Completed', homeScore: 17, awayScore: 45 },
+{ id: 'KHF-016', comp: 'premier-men', round: 'First leg', home: 'NCPB-men', away: 'KISIWA-NP-men', date: '2026-11-14', time: '13:30', venue: 'NYAYO', status: 'Completed', homeScore: 32, awayScore: 21 },
+{ id: 'KHF-017', comp: 'premier-men', round: 'First leg', home: 'KU-men', away: 'ULINZI-men', date: '2026-11-14', time: '15:00', venue: 'NYAYO', status: 'Completed', homeScore: 19, awayScore: 27 },
+{ id: 'KHF-018', comp: 'premier-men', round: 'First leg', home: 'RANGERS-men', away: 'BLACK-MAMBA-men', date: '2026-11-14', time: '16:30', venue: 'NYAYO', status: 'Completed', homeScore: 18, awayScore: 26 },
+  
 { id: 'KHF-008', comp: 'premier-women', round: 'First leg', home: 'KISIWA-NP', away: 'ULINZI-SHARKS', date: '2026-11-15', time: '09:00', venue: 'NYAYO', status: 'Completed', homeScore: 15, awayScore: 0 },
 { id: 'KHF-009', comp: 'premier-men', round: 'First leg', home: 'RANGERS-men', away: 'GSU-men', date: '2026-11-15', time: '10:30', venue: 'NYAYO', status: 'Completed', homeScore: 24, awayScore: 36 },
 { id: 'KHF-010', comp: 'premier-men', round: 'First leg', home: 'KISIWA-NP-men', away: 'EQUITY-men', date: '2026-11-15', time: '12:00', venue: 'NYAYO', status: 'Completed', homeScore: 16, awayScore: 26 },
