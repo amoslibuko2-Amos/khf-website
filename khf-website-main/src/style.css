@@ -1,63 +1,264 @@
 
-/* ==========================================
-   KHF HOMEPAGE REDESIGN – DECEMBER 2026
-   ========================================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* 1. GLOBAL TYPOGRAPHY AND COLOURS */
-body {
-  background: #f5f6f4;
-  color: #252525;
-  font-family: 'Arial', 'Helvetica', sans-serif;
+/* =========================================
+   1. GLOBAL STYLING
+========================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply antialiased;
+    background: #f5f6f4;
+    color: #291322;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-head {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid #15803d;
+    outline-offset: 3px;
+  }
 }
 
-h1, h2, h3, h4, .font-head {
-  font-family: 'Arial', 'Helvetica', sans-serif;
+/* =========================================
+   2. REUSABLE COMPONENTS
+========================================= */
+
+@layer components {
+  .container-x {
+    @apply w-[92%] max-w-[1240px] mx-auto;
+  }
+
+  .section-title {
+    @apply font-head text-2xl md:text-3xl font-bold uppercase tracking-wide relative pl-4;
+    color: #64133f;
+  }
+
+  .section-title::before {
+    content: '';
+    @apply absolute left-0 top-[15%] bottom-[15%] w-[5px] rounded;
+    background: #bb1028;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full font-semibold text-sm transition duration-200;
+  }
+
+  .btn-primary {
+    @apply btn text-white shadow-md;
+    background: #bb1028;
+  }
+
+  .btn-primary:hover {
+    background: #8f0c23;
+    @apply shadow-lg;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    @apply btn text-white border border-white/40;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(5px);
+  }
+
+  .btn-ghost:hover {
+    background: white;
+    color: #64133f;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border shadow-sm transition overflow-hidden;
+    border-color: #e9dfe5;
+  }
+
+  .card:hover {
+    @apply shadow-lg;
+    transform: translateY(-3px);
+  }
+
+  .panel {
+    @apply bg-white rounded-xl border shadow-sm p-5;
+    border-color: #e9dfe5;
+  }
+
+  .tag {
+    @apply inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded;
+  }
+
+  .tag-league {
+    @apply tag;
+    background: #f6e9f0;
+    color: #64133f;
+  }
+
+  .tag-women {
+    @apply tag bg-pink-100 text-pink-800;
+  }
+
+  .tag-national {
+    @apply tag bg-green-100 text-green-800;
+  }
+
+  .tag-dev {
+    @apply tag bg-amber-100 text-amber-800;
+  }
+
+  .fixture {
+    @apply border border-l-[3px] rounded-lg p-3 transition space-y-1;
+    border-color: #e9dfe5;
+    border-left-color: #bb1028;
+  }
+
+  .fixture:hover {
+    background: #fff7f7;
+    border-color: #ceb1c1;
+  }
+
+  .status-scheduled {
+    @apply text-[11px] font-bold uppercase tracking-wide text-sky-800 bg-sky-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  .status-live {
+    @apply text-[11px] font-bold uppercase tracking-wide text-white bg-red-600 px-2.5 py-1 rounded-full self-start animate-pulse;
+  }
+
+  .status-completed {
+    @apply text-[11px] font-bold uppercase tracking-wide text-green-800 bg-green-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  .status-postponed {
+    @apply text-[11px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  .status-cancelled {
+    @apply text-[11px] font-bold uppercase tracking-wide text-red-800 bg-red-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  .table-mini {
+    @apply w-full border-collapse;
+  }
+
+  .table-mini th {
+    @apply text-left text-[11px] uppercase tracking-wide font-bold pb-2 px-2 whitespace-nowrap;
+    color: white;
+    background: #64133f;
+    border-bottom: 2px solid #bb1028;
+  }
+
+  .table-mini td {
+    @apply py-2 px-2 text-sm border-b tabular-nums;
+    border-color: #f0e8ed;
+  }
+
+  .table-mini tbody tr:nth-child(even) td {
+    background: #fdfafb;
+  }
+
+  .table-mini tbody tr:hover td {
+    background: #fff1f3;
+  }
+
+  /* General page hero */
+
+  .page-hero {
+    @apply text-white py-16 relative overflow-hidden;
+    background: #64133f;
+    border-bottom: 4px solid #15803d;
+  }
+
+  .page-hero::before {
+    content: '';
+    @apply absolute inset-0 opacity-30;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCDSVCy-cTTbI-kza50Zt5NfeM-X7UkOsuojBLjORRoQ&s=10');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .page-hero::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      105deg,
+      rgba(77,13,46,.78) 0%,
+      rgba(102,17,61,.48) 55%,
+      rgba(102,17,61,.20) 100%
+    );
+  }
+
+  .page-hero > * {
+    @apply relative z-10;
+  }
+
+  /* Footer */
+
+  .site-footer {
+    @apply py-10;
+    background: #202a27;
+    color: #f5e7ef;
+    border-top: 4px solid #bb1028;
+  }
+
+  .site-footer a {
+    @apply text-white underline underline-offset-2;
+  }
+
+  .site-footer a:hover {
+    color: #e31837;
+  }
 }
 
-/* 2. BURGUNDY HEADER */
+/* =========================================
+   3. HEADER AND NAVIGATION
+========================================= */
+
 header {
   position: sticky !important;
   top: 0;
   z-index: 100;
   background: linear-gradient(110deg, #4d0d2e, #721440) !important;
-  color: #fff !important;
+  color: white !important;
   border-bottom: 0 !important;
   box-shadow: 0 4px 16px rgba(0,0,0,.16);
 }
 
-/* Kenyan-inspired colour divider */
+/* Single Kenyan-inspired divider */
+
 header::after {
   content: "";
   position: absolute;
-  bottom: 0;
   left: 0;
-  width: 100%;
+  right: 0;
+  bottom: 0;
   height: 5px;
   background: linear-gradient(
     to right,
     #ffffff 0 33%,
-    #bb0000 33% 67%,
+    #bb1028 33% 67%,
     #ffffff 67% 75%,
     #15803d 75% 100%
   );
 }
 
-header nav {
-  align-items: center;
-  gap: 5px;
-}
+/* Navigation links */
 
 header nav a {
   color: #fff !important;
   border-radius: 7px;
-  padding: 9px 12px;
-  font-weight: 600;
-  transition: all .25s ease;
+  transition: background-color .2s ease;
 }
 
 header nav a:hover {
   background: rgba(255,255,255,.15);
-  color: #fff !important;
 }
 
 header nav a.active,
@@ -66,30 +267,34 @@ header nav a[aria-current="page"] {
   color: white !important;
 }
 
-/* 3. HOMEPAGE HERO */
+/* =========================================
+   4. HOMEPAGE HERO
+========================================= */
+
 .home-hero {
   position: relative;
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  color: #fff;
   min-height: 590px;
   display: flex;
   align-items: center;
+  color: white;
 }
 
-/* Lighter image overlay */
+/* Brighter photograph with readable text */
+
 .home-hero::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     90deg,
     rgba(12,12,12,.72) 0%,
     rgba(12,12,12,.40) 43%,
     rgba(12,12,12,.08) 100%
   );
-  z-index: 1;
 }
 
 .home-hero > * {
@@ -97,9 +302,8 @@ header nav a[aria-current="page"] {
   z-index: 2;
 }
 
-/* Hero heading */
 .home-hero h1 {
-  color: #fff;
+  color: white;
   font-size: clamp(2.8rem, 5vw, 5.5rem);
   font-weight: 900;
   line-height: 1.05;
@@ -107,115 +311,50 @@ header nav a[aria-current="page"] {
   text-transform: uppercase;
 }
 
-/* Highlight word */
 .home-hero .hero-highlight {
   color: #e31837;
 }
 
 .home-hero p {
-  color: #fff;
+  color: white;
   font-size: 1.2rem;
   line-height: 1.7;
 }
 
-/* 4. BUTTONS */
-.btn-primary {
-  background: #b9102b !important;
-  color: #fff !important;
-  border: 1px solid #b9102b;
-  box-shadow: 0 5px 15px rgba(185,16,43,.22);
-}
+/* =========================================
+   5. GENERAL SECTIONS
+========================================= */
 
-.btn-primary:hover {
-  background: #8f0c23 !important;
-  transform: translateY(-2px);
-}
-
-.btn-ghost {
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.5);
-  color: #fff;
-  backdrop-filter: blur(5px);
-}
-
-.btn-ghost:hover {
-  background: #fff;
-  color: #64133f;
-}
-
-/* 5. CONTENT SECTIONS */
 section {
   scroll-margin-top: 100px;
 }
 
 .section-title {
   color: #64133f;
-  font-weight: 800;
-  letter-spacing: .5px;
 }
 
-.section-title::before {
-  background: #c41230;
+/* Light section appearance */
+
+.bg-light-section {
+  background: #f5f6f4;
 }
 
-/* 6. CARDS */
-.card,
-.panel {
-  background: #fff;
-  border: 1px solid #e7e7e7;
-  border-radius: 13px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.045);
-  transition: transform .25s ease, box-shadow .25s ease;
-}
+/* Dark sections */
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0,0,0,.10);
-}
-
-/* 7. FIXTURES AND TABLES */
-.fixture {
-  border-left-color: #bb1028;
-  background: #fff;
-}
-
-.table-mini th {
-  background: #64133f;
-  color: #fff;
-  border-color: #64133f;
-}
-
-.table-mini tbody tr:hover td {
-  background: #fff1f3;
-}
-
-/* 8. PAGE HERO */
-.page-hero {
-  background-color: #64133f;
-  border-bottom: 4px solid #15803d;
-}
-
-.page-hero::after {
-  background: linear-gradient(
-    105deg,
-    rgba(77,13,46,.78) 0%,
-    rgba(102,17,61,.48) 55%,
-    rgba(102,17,61,.20) 100%
-  );
-}
-
-/* 9. FOOTER */
-.site-footer {
+.dark-section {
   background: #202a27;
-  color: #f5f5f5;
-  border-top: 4px solid #bb1028;
+  color: #fff;
 }
 
-.site-footer a:hover {
-  color: #e31837;
+.dark-section h2,
+.dark-section h3 {
+  color: #fff;
 }
 
-/* 10. MOBILE RESPONSIVENESS */
+/* =========================================
+   6. MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 768px) {
   .home-hero {
     min-height: 520px;
@@ -231,8 +370,11 @@ section {
     font-size: 1rem;
   }
 
-  header nav a {
-    padding: 7px 9px;
-    font-size: 13px;
+  .container-x {
+    width: 94%;
+  }
+
+  .panel {
+    padding: 15px;
   }
 }
