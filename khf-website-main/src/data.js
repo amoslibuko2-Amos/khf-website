@@ -152,7 +152,7 @@ export const standings = {
     { pos: 7,  club: 'daystar-men',     team: 'DAYSTAR',      p: 3, w: 0, d: 1, l: 2, gf: 82, ga: 84,  gd: -2,  pts: 1 },
     { pos: 8,  club: 'strathmore-men',  team: 'STRATHMORE',   p: 2, w: 0, d: 0, l: 2, gf: 50,  ga: 58,   gd: -8,   pts: 0 },
     { pos: 9, club: 'lions-men',       team: 'LIONS',        p: 2, w: 0, d: 0, l: 2, gf: 37, ga: 48,  gd: -11, pts: 0 },
-    { pos: 10,  club: 'thika-men',       team: 'THIKA COMBAT', p: 0, w: 0, d: 0, l: 0, gf: 0,  ga: 0,   gd: -15,   pts: 0 },
+    { pos: 10,  club: 'thika-men',       team: 'THIKA COMBAT', p: 1, w: 0, d: 0, l: 1, gf: 0,  ga: 0,   gd: -15,   pts: 0 },
     { pos: 11, club: 'kisiwa-men',      team: 'KISIWA N P',   p: 2, w: 0, d: 0, l: 2, gf: 37, ga: 58,  gd: -21, pts: 0 },
     { pos: 12, club: 'ranger-men',     team: 'RANGERS',      p: 4, w: 0, d: 0, l: 4, gf: 37, ga: 109, gd: -72, pts: 0 },
   ],
