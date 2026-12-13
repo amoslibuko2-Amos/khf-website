@@ -171,7 +171,7 @@ export const standings = {
   ],
   'national-men': [
     { pos: 1, club: '', team: 'TAO',   p: 7, w: 6, d: 0, l: 1, gf: 182, ga: 130, gd: 52, pts: 12 },
-      { pos: 3, club: '', team: 'KCB',  p: 7, w: 5, d: 2, l: 0, gf: 187, ga: 148, gd: 39, pts: 10 },
+      { pos: 3, club: '', team: 'KCB',  p: 7, w: 5, d: 2, l: 0, gf: 187, ga: 148, gd: 39, pts: 12 },
      { pos: 6, club: '', team: 'DESERT SCORPIONS', p: 6, w: 5, d: 1, l: 1, gf: 183, ga: 115, gd: 68, pts: 9 },
     { pos: 2, club: '', team: 'CONSTRACTION',   p: 6, w: 4, d: 1, l: 1, gf: 189, ga: 157, gd: 32, pts: 9 },
      { pos: 5, club: '', team: 'BOOMARANG',  p: 6, w: 4, d: 0, l: 2, gf: 176, ga: 165, gd: 11, pts: 8 },
