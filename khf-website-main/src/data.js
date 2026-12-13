@@ -164,10 +164,10 @@ export const standings = {
     { pos: 5,  club: 'nairobi-water',    team: 'NAIROBI WATER',    p: 1, w: 1, d: 0, l: 0, gf: 45, ga: 17, gd: 28,  pts: 2 },
     { pos: 6,  club: 'firehawks-women',     team: 'FIREHAWKS',     p: 3, w: 1, d: 0, l: 2, gf: 91, ga: 95, gd: -4 ,  pts: 2 },
     { pos: 7,  club: 'kisii-women',     team: 'KISII',           p: 2, w: 1, d: 0, l: 1, gf: 28, ga: 37, gd: -9 ,  pts: 2 },
-    { pos: 8,  club: 'ulinzi-sharks',    team: 'ULINZI SHARKS',    p: 1, w: 0, d: 0, l: 0, gf: 0,  ga: 0,  gd: -15,   pts: 0 },
+    { pos: 8,  club: 'ulinzi-sharks',    team: 'ULINZI SHARKS',    p: 1, w: 0, d: 0, l: 1, gf: 0,  ga: 0,  gd: -15,   pts: 0 },
     { pos: 9,  club: 'thika queens',     team: 'THIKA',           p: 1, w: 0, d: 0, l: 1, gf: 0,  ga: 0,  gd: -15,   pts: 0 },
     { pos: 10, club: 'jkuat-women',      team: 'JKUAT',            p: 1, w: 0, d: 0, l: 1, gf: 17, ga: 45, gd: -28, pts: 0 },
-    { pos: 11,  club: 'nys-women',        team: 'NYS',              p: 2, w: 0, d: 0, l: 1, gf: 44, ga: 90, gd: -46, pts: 0 },
+    { pos: 11,  club: 'nys-women',        team: 'NYS',              p: 2, w: 0, d: 0, l: 2, gf: 44, ga: 90, gd: -46, pts: 0 },
   ],
   'national-men': [
     { pos: 1, club: '', team: 'TAO',   p: 7, w: 6, d: 0, l: 1, gf: 182, ga: 130, gd: 52, pts: 12 },
