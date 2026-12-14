@@ -21,7 +21,7 @@ export default function technicalPage() {
     {
       title: "Video Replay Regulations",
       description: "Official regulations governing the use of video replay during handball matches.",
-      file: "/documents/technical/video-replay-regulations.pdf",
+      file: "/documents/technical/video-replay.pdf",
       category: "Regulations",
       date: "1 July 2025"
     },
