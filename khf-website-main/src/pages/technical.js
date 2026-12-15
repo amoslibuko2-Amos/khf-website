@@ -81,13 +81,11 @@ export default function technicalPage() {
           </p>
 
           <div class="flex flex-wrap gap-3">
-            <a href="${doc.file}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 bg-khf-red hover:bg-khf-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-              View PDF ↗
-            </a>
-
+<a href="${doc.file}"
+   download="${doc.file.split('/').pop()}"
+   class="inline-flex items-center gap-2 border border-slate-300 hover:border-khf-red hover:text-khf-red text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+  Download ↓
+</a>
             <a href="${doc.file}"
                download
                class="inline-flex items-center gap-2 border border-slate-300 hover:border-khf-red hover:text-khf-red text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg transition">
