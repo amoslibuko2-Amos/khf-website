@@ -13,11 +13,6 @@ export default function contact() {
     <div class="container-x grid gap-8 md:grid-cols-2">
       <div class="space-y-4">
         <div class="panel">
-          <h3 class="font-head text-xl uppercase mb-2">Secretariat</h3>
-          <p class="text-sm text-slate-600">📍 KHF Secretariat, Nairobi, Kenya</p>
-          <p class="text-sm text-slate-600 mt-1">📧 info@kenyahandball.or.ke</p>
-          <p class="text-sm text-slate-600 mt-1">📞 +254 700 000 000</p>
-          <p class="text-sm text-slate-600 mt-1">🌐 ${SITE_URL}</p>
         </div>
         <div class="panel">
           <h3 class="font-head text-xl uppercase mb-2">Media Enquiries</h3>
