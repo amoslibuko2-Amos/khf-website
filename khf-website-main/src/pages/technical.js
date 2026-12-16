@@ -51,6 +51,7 @@ export default function technicalPage() {
   const documentCard = (doc) => `
     <article class="bg-white border border-slate-200 rounded-xl p-5 hover:shadow-lg transition">
       <div class="flex items-start gap-4">
+
         <div class="bg-red-50 text-red-700 rounded-lg p-3 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg"
             width="27" height="27" viewBox="0 0 24 24"
@@ -64,6 +65,7 @@ export default function technicalPage() {
         </div>
 
         <div class="min-w-0 flex-1">
+
           <span class="text-xs font-bold uppercase tracking-wider text-khf-red">
             ${doc.category}
           </span>
@@ -80,18 +82,12 @@ export default function technicalPage() {
             PDF Document · ${doc.date}
           </p>
 
-          <div class="flex flex-wrap gap-3">
-<a href="${doc.file}"
-   download="${doc.file.split('/').pop()}"
-   class="inline-flex items-center gap-2 border border-slate-300 hover:border-khf-red hover:text-khf-red text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-  Download ↓
-</a>
-            <a href="${doc.file}"
-               download
-               class="inline-flex items-center gap-2 border border-slate-300 hover:border-khf-red hover:text-khf-red text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-              Download ↓
-            </a>
-          </div>
+          <a href="${doc.file}"
+             download
+             class="inline-flex items-center gap-2 border border-slate-300 hover:border-khf-red hover:text-khf-red text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+            Download ↓
+          </a>
+
         </div>
       </div>
     </article>
@@ -100,6 +96,7 @@ export default function technicalPage() {
   return `
     <section class="bg-khf-black text-white border-b-4 border-khf-red">
       <div class="container-x py-12 md:py-16">
+
         <p class="text-khf-gold text-xs font-semibold uppercase tracking-widest mb-3">
           Kenya Handball Federation
         </p>
