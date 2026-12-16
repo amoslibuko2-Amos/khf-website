@@ -13,51 +13,8 @@ export default function contact() {
   </section>
 
   <section class="py-16 bg-slate-50">
-    <div class="container-x grid gap-8 md:grid-cols-2 items-start">
+    <div class="container-x max-w-3xl mx-auto">
 
-      <!-- Secretariat Information -->
-      <div class="panel p-8">
-        <h3 class="font-head text-2xl uppercase mb-6">
-          Secretariat
-        </h3>
-
-        <div class="space-y-5 text-slate-600">
-
-          <p class="flex items-center gap-3">
-            <span>📍</span>
-            <span>KHF Secretariat, Nairobi, Kenya</span>
-          </p>
-
-          <p class="flex items-center gap-3">
-            <span>🇰🇪</span>
-            <a href="mailto:info@kenyahandball.or.ke"
-               class="hover:text-khf-red">
-              info@kenyahandball.or.ke
-            </a>
-          </p>
-
-          <p class="flex items-center gap-3">
-            <span>📞</span>
-            <a href="tel:+254700000000"
-               class="hover:text-khf-red">
-              +254 700 000 000
-            </a>
-          </p>
-
-          <p class="flex items-center gap-3">
-            <span>🌐</span>
-            <a href="${SITE_URL}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="text-khf-red hover:underline break-all">
-              ${SITE_URL}
-            </a>
-          </p>
-
-        </div>
-      </div>
-
-      <!-- Contact Form -->
       <form class="panel p-8 space-y-4"
         onsubmit="event.preventDefault(); this.reset(); alert('Message sent! (demo)');">
 
