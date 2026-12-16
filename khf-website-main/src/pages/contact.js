@@ -17,7 +17,6 @@ export default function contact() {
                   <div class="panel">
           <h3 class="font-head text-xl uppercase mb-2"></h3>
           <p class="text-sm text-slate-600"></p>
-        </div>
         <div class="panel">
           <h3 class="font-head text-xl uppercase mb-2"
           <p class="text-sm text-slate-600"
