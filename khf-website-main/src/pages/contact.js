@@ -26,7 +26,7 @@ export default function contact() {
           <p class="text-sm text-slate-600"></p>
         </div>
         <div class="panel">
-          <h3 class="font-head text-xl uppercase mb-2">Media Accreditation</h3>
+          <h3 class="font-head text-xl uppercase mb-2"></h3>
           <p class="text-sm text-slate-600"></p>
           <a href="#" class="text-khf-red text-sm font-bold hover:underline"></a>
         </div>
