@@ -22,8 +22,6 @@ export default function contact() {
           <h3 class="font-head text-xl uppercase mb-2"
           <p class="text-sm text-slate-600"
           <a href="#" class="text-khf-red text-sm font-bold hover:underline"
-        </div>
-      </div>
       <form class="panel space-y-4" onsubmit="event.preventDefault(); this.reset(); alert('Message sent! (demo)');">
         <h3 class="font-head text-xl uppercase">Send us a message</h3>
         <input type="text" required placeholder="Your name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"/>
