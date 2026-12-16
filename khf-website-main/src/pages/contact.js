@@ -14,7 +14,7 @@ export default function contact() {
       <div class="space-y-4">
         <div class="panel">
         <div className="secretariat-section">
-          <h3>S</h3>
+          <h3></h3>
 <p></p>
   <p></p>
   <p></p>
