@@ -120,13 +120,7 @@ export default function home() {
   </section>
 
   <!-- FEATURED -->
-  <section class="py-16">
-    <div class="container-x">
-      <div class="flex justify-between items-center mb-8 flex-wrap gap-3">
-        <h2 class="section-title">Featured Teams & Players</h2>
-        <a href="#/statistics" class="text-khf-red font-bold text-sm">Statistics →</a>
       </div>
-      <div class="grid gap-6 grid-cols-2 md:grid-cols-4">
         <div class="card p-5 text-center">
           <div class="w-20 h-20 rounded-full bg-cover bg-center mx-auto mb-3" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80')"></div>
           <h3 class="font-semibold">Brian Otieno</h3>
