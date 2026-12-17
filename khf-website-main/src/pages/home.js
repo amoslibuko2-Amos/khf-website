@@ -143,13 +143,13 @@ export default function home() {
           <div class="w-20 h-20 rounded-full bg-white border border-slate-200 overflow-hidden grid place-items-center mx-auto mb-3 p-1">
             <img src="https://github.com/amoslibuko2-Amos/khf-website/blob/main/public/logos/daystar.png.png?raw=true" alt="Daystar Logo" class="w-full h-full object-contain" />
           </div>
-          <h3 class="font-semibold">Daystar HC</h3>
+          <h3 class="font-semibold"></h3>
           <p class="text-xs text-slate-500">Premier League Men</p>
           <p class="text-sm font-bold text-khf-red mt-1">Leaders · 30 pts</p>
         </div>
         <div class="card p-5 text-center">
           <div class="w-20 h-20 rounded-full bg-khf-green text-white font-head text-2xl font-bold grid place-items-center mx-auto mb-3">KQ</div>
-          <h3 class="font-semibold">Kisumu Queens</h3>
+          <h3 class="font-semibold"></h3>
           <p class="text-xs text-slate-500">Premier League Women</p>
           <p class="text-sm font-bold text-khf-red mt-1">Leaders · 28 pts</p>
         </div>
