@@ -24,12 +24,13 @@ jobs:
           npm install
           npm run build
 
-      - name: Sync built files to cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Upload built files via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
-          server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          local-dir: ./khf-website-main/dist/
-          server-dir: /public_html/
+          server: ${{ secrets.FTP_SERVER }}
+          port: 22
+          local_path: './khf-website-main/dist/*'
+          remote_path: '/home/kenyahan/public_html'
+          sftp_only: true
