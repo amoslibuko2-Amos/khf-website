@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,6 +5,7 @@
 /* ==========================================
    KENYA HANDBALL FEDERATION
    MODERN WEBSITE DESIGN
+   (works on phones, tablets, laptops, TVs)
 ========================================== */
 
 /* 1. GLOBAL STYLING */
@@ -13,16 +13,40 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 96px;        /* keeps in-page jumps clear of the sticky header */
+    -webkit-text-size-adjust: 100%;  /* stops iPhone inflating text when rotated */
+    text-size-adjust: 100%;
+    overflow-x: clip;                /* no sideways wobble on phones */
   }
 
   body {
     @apply bg-[#f5f6f4] text-[#291322] antialiased;
     font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+    min-height: 100dvh;              /* real visible height on phones with browser bars */
+    overflow-x: clip;                /* clip (not hidden) so the sticky header keeps working */
+    overscroll-behavior-x: none;
   }
 
   h1, h2, h3, h4, .font-head {
     font-family: Arial, Helvetica, sans-serif;
+    overflow-wrap: break-word;
+  }
+
+  img, svg, video, iframe {
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  /* instant, delay-free taps on touch screens */
+  a, button, [role="button"], label, summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {
@@ -37,11 +61,15 @@
 
   .container-x {
     @apply w-[92%] max-w-[1240px] mx-auto;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   .section-title {
     @apply font-head text-2xl md:text-3xl font-bold uppercase tracking-wide relative pl-4;
     color: #64133f;
+    font-size: clamp(1.3rem, 1rem + 1.5vw, 1.875rem);
+    line-height: 1.2;
   }
 
   .section-title::before {
@@ -54,6 +82,8 @@
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full font-semibold text-sm transition duration-200;
+    line-height: 1.2;
+    text-align: center;
   }
 
   .btn-primary {
@@ -172,6 +202,13 @@
     background: #fff1f3;
   }
 
+  /* Optional wrapper if you ever want a table to scroll on its own */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Other page banners */
 
   .page-hero {
@@ -210,6 +247,7 @@
     background: #202a27;
     color: #f5e7ef;
     border-top: 4px solid #bb1028;
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 0px));
   }
 
   .site-footer a {
@@ -222,10 +260,13 @@
 }
 
 /* ==========================================
-   3. HEADER
+   3. HEADER  (sticky + phone menu)
 ========================================== */
 
 header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
   background: linear-gradient(
     110deg,
     #4d0d2e,
@@ -235,6 +276,8 @@ header {
   color: white !important;
   border-bottom: 0 !important;
   box-shadow: 0 4px 16px rgba(0,0,0,.16);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 /* Kenyan-inspired header divider */
@@ -254,22 +297,93 @@ header::after {
   );
 }
 
-/* Navigation */
+/* Navigation links — comfortable to tap on a phone, crisp on a mouse */
 
 header nav a {
   color: white !important;
   border-radius: 7px;
-  transition: all .2s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
 header nav a:hover {
   background: rgba(255,255,255,.15);
 }
 
+header nav a:active {
+  transform: scale(.97);
+}
+
 header nav a.active,
 header nav a[aria-current="page"] {
   background: #bb1028 !important;
   color: white !important;
+}
+
+/* Hamburger button: always a 44px target */
+
+#navToggle {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Laptops just above the breakpoint: keep all links on one tidy row */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  header nav a {
+    font-size: 14px;
+    padding: 8px 9px;
+  }
+}
+
+/* ----- Phones / small tablets: the menu opens as a scrollable panel ----- */
+
+@media (max-width: 1023px) {
+
+  #mainNav:not(.hidden) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px max(16px, env(safe-area-inset-left, 0px)) 16px max(16px, env(safe-area-inset-right, 0px));
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    background: linear-gradient(180deg, #5a1035, #721440);
+    border-bottom: 4px solid #bb1028;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 18px 34px rgba(0,0,0,.28);
+  }
+
+  #mainNav:not(.hidden) a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    white-space: normal;
+  }
+
+  #mainNav:not(.hidden) a.active,
+  #mainNav:not(.hidden) a[aria-current="page"] {
+    background: #bb1028 !important;
+  }
 }
 
 /* ==========================================
@@ -282,12 +396,14 @@ header nav a[aria-current="page"] {
 section:has(.hero-slide) {
   position: relative;
   min-height: 85vh;
+  min-height: 85svh;      /* small viewport height = no jump when phone bars hide */
   background: #202a27;
   overflow: hidden;
 }
 
 /* Existing slideshow photographs */
 
+.hero-slide,
 section:has(.hero-slide) .hero-slide {
   background-size: cover !important;
   background-position: center center !important;
@@ -329,7 +445,7 @@ section:has(.hero-slide) .container-x > p:first-child {
 
 section:has(.hero-slide) h1 {
   color: #ffffff !important;
-  font-size: clamp(3rem, 6vw, 6rem);
+  font-size: clamp(2.4rem, 7vw, 6rem);
   font-weight: 900;
   line-height: 1.02;
   letter-spacing: -2px;
@@ -342,7 +458,7 @@ section:has(.hero-slide) h1 {
 
 section:has(.hero-slide) .container-x > p:not(:first-child) {
   color: #ffffff !important;
-  font-size: 19px;
+  font-size: clamp(1rem, .55vw + .9rem, 1.1875rem);
   line-height: 1.6;
   max-width: 700px;
 }
@@ -374,6 +490,10 @@ section {
   scroll-margin-top: 100px;
 }
 
+[id] {
+  scroll-margin-top: 96px;
+}
+
 .bg-khf-light {
   background: #f5f6f4 !important;
 }
@@ -401,13 +521,48 @@ section {
 }
 
 /* ==========================================
-   8. RESPONSIVE DESIGN
+   8. TABLES ON SMALL SCREENS
 ========================================== */
+
+@media (max-width: 640px) {
+  .table-mini {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-mini th,
+  .table-mini td {
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================
+   9. RESPONSIVE DESIGN
+========================================== */
+
+/* Small tablets / large phones */
+
+@media (max-width: 1024px) {
+
+  section:has(.hero-slide) h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .page-hero {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+}
+
+/* Phones */
 
 @media (max-width: 768px) {
 
   section:has(.hero-slide) {
-    min-height: 650px;
+    min-height: 600px;
+    min-height: 85svh;
   }
 
   section:has(.hero-slide) .hero-slide {
@@ -422,8 +577,18 @@ section {
     ) !important;
   }
 
+  section:has(.hero-slide) .container-x {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  section:has(.hero-slide) .container-x > p:first-child {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+  }
+
   section:has(.hero-slide) h1 {
-    font-size: clamp(2.6rem, 10vw, 4rem);
+    font-size: clamp(2.2rem, 10vw, 4rem);
     letter-spacing: -1px;
   }
 
@@ -432,8 +597,9 @@ section {
   }
 
   section:has(.hero-slide) .btn-ghost {
-    padding: 11px 17px;
+    padding: 12px 18px;
     font-size: 14px;
+    min-height: 46px;
   }
 
   .container-x {
@@ -442,5 +608,167 @@ section {
 
   .panel {
     padding: 15px;
+  }
+
+  /* stop iOS zooming when a field is focused */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .page-hero {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 480px) {
+
+  .container-x {
+    width: 92%;
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: clamp(2rem, 11vw, 3rem);
+  }
+
+  section:has(.hero-slide) .container-x {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    padding-left: 0.9rem;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  .table-mini th {
+    font-size: 10px;
+  }
+
+  .table-mini td {
+    font-size: 13px;
+  }
+}
+
+/* Short landscape phones (e.g. phone turned sideways) */
+
+@media (max-height: 520px) and (orientation: landscape) {
+
+  section:has(.hero-slide) {
+    min-height: 480px;
+  }
+
+  section:has(.hero-slide) .container-x {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  #mainNav:not(.hidden) {
+    max-height: calc(100dvh - 60px);
+  }
+}
+
+/* Wide screens (desktop / TV) — keep lines readable, don't stretch endlessly */
+
+@media (min-width: 1600px) {
+
+  .container-x {
+    max-width: 1360px;
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: 6.25rem;
+  }
+}
+
+/* ==========================================
+   10. TOUCH + MOTION POLISH
+========================================== */
+
+/* On touch screens, don't leave hover lifts "stuck" after a tap */
+
+@media (hover: none) {
+
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  section:has(.hero-slide) .btn-ghost:hover,
+  .group:hover {
+    transform: none;
+  }
+
+  .btn:active,
+  section:has(.hero-slide) .btn-ghost:active {
+    transform: scale(.98);
+  }
+
+  .btn-primary:active {
+    background: #8f0c23;
+  }
+
+  .btn-ghost:active,
+  section:has(.hero-slide) .btn-ghost:active {
+    background: #8f0c23 !important;
+  }
+
+  header nav a:hover {
+    background: transparent;
+  }
+
+  header nav a:active {
+    background: rgba(255,255,255,.2);
+  }
+}
+
+/* Gentle page fade when the router swaps content (purely decorative) */
+
+@keyframes khf-page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: khf-page-in .3s ease both;
+  }
+}
+
+/* Respect users who ask for less motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .group:hover {
+    transform: none;
+  }
+
+  main {
+    animation: none;
   }
 }
