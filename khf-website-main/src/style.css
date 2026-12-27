@@ -772,3 +772,195 @@ section {
     animation: none;
   }
 }
+
+/* ==========================================
+   11. BIGGER HEADINGS
+   Page titles (Gallery, Statistics, …) and the
+   homepage "KENYA HANDBALL FEDERATION" heading
+   run large and stretch to the right.
+========================================== */
+
+.page-hero h1 {
+  font-size: clamp(2.75rem, 4.2vw + 1.2rem, 6.25rem);
+  line-height: .95;
+  letter-spacing: -1.5px;
+  max-width: none;          /* no cap — the title runs across to the right edge */
+}
+
+section:has(.hero-slide) h1 {
+  font-size: clamp(2.8rem, 8.5vw, 8rem);
+  max-width: none;          /* let the headline stretch across the hero */
+}
+
+section:has(.hero-slide) .container-x > p:first-child {
+  font-size: clamp(14px, .5vw + 12px, 20px);
+  letter-spacing: 5px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+}
+
+/* tablets and large phones */
+
+@media (max-width: 768px) {
+
+  .page-hero h1 {
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: clamp(2.4rem, 10vw, 4.5rem);
+  }
+}
+
+/* keep the big titles tidy on small phones */
+
+@media (max-width: 480px) {
+
+  .page-hero h1 {
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+    letter-spacing: -.5px;
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: clamp(2rem, 11vw, 3rem);
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+}
+
+/* ==========================================
+   12. GALLERY ALBUMS  (one album per event)
+   Used by src/pages/gallery.js
+========================================== */
+
+.album {
+  background: #ffffff;
+  border: 1px solid #e9dfe5;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.album:hover {
+  box-shadow: 0 10px 24px rgba(0,0,0,.10);
+}
+
+/* an open album spreads across the whole row so its photos are easy to see */
+.album[open] {
+  grid-column: 1 / -1;
+  box-shadow: 0 12px 28px rgba(0,0,0,.14);
+}
+
+.album summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+}
+
+.album summary::-webkit-details-marker {
+  display: none;
+}
+
+.album-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #202a27;
+  overflow: hidden;
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.album:hover .album-cover img {
+  transform: scale(1.05);
+}
+
+.album-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5e7ef;
+  font-size: 13px;
+  opacity: .8;
+}
+
+.album-count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(32,42,39,.85);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.album-title {
+  display: block;
+  padding: 12px 14px 0;
+  color: #64133f;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.album-meta {
+  display: block;
+  padding: 2px 14px 14px;
+  color: #7a6a75;
+  font-size: 12px;
+}
+
+/* the photos shown once an album is opened */
+
+.album-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+.album-photos a {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3eef1;
+}
+
+.album-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.album-photos a:hover img {
+  transform: scale(1.06);
+}
+
+@media (min-width: 640px) {
+  .album-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .album-photos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
