@@ -88,8 +88,8 @@ const sortedByComp = Object.fromEntries(
 
 /* BEST GOALKEEPERS */
 const keepers = [
-  { name: 'Collins Simiyu', club: 'ncpb-men',   position: 'Goalkeeper', savePct: 42 },
-  { name: 'Brandon Barasa', club: 'kisiwa-men', position: 'Goalkeeper', savePct: 39 },
+  { name: 'Collins Barasa', club: 'ncpb-men',   position: 'Goalkeeper', savePct: 42 },
+  { name: 'John', club: 'Daystar', position: 'Goalkeeper', savePct: 39 },
 ];
 
 const bySaves = (a, b) => b.savePct - a.savePct;
