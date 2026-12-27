@@ -15,7 +15,7 @@ export default {
         },
       },
       fontFamily: {
-        head: ['"Barlow Condensed"', 'sans-serif'],
+        head: ['"Barlow Condensed"', 'times-new romans'],
         body: ['Inter', 'sans-serif'],
       },
     },
