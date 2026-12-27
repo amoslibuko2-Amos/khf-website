@@ -27,16 +27,16 @@ const scorersByComp = {
 
   /* ------------------------- Premier League Men ------------------------- */
   'premier-men': [
-    { name: 'Amos Okwako',        club: 'Daystar-men', position: 'Left Back',   goals: 87 },
+    { name: 'Shadrak',        club: 'Daystar-men', position: 'Left Back',   goals: 87 },
     { name: 'Mwathi Andrew Kibe', club: 'gsu-men',     position: 'Right Back',  goals: 79 },
     { name: 'Andrew Makwa',       club: 'ulinzi-men',  position: 'Centre Back', goals: 68 },
-    { name: 'Peter Mwangi',       club: 'ncpb-men',    position: 'Left Wing',   goals: 62 },
-    { name: 'Brian Odhiambo',     club: 'equity-men',  position: 'Pivot',       goals: 57 },
+    { name: 'Peter Gawane',       club: 'ncpb-men',    position: 'Left Wing',   goals: 62 },
+    { name: 'Cherus',     club: 'equity-men',  position: 'Pivot',       goals: 57 },
   ],
 
   /* ------------------------ Premier League Women ------------------------ */
   'premier-women': [
-    { name: 'Faith Wanjiku',  club: 'ncpb-women',    position: 'Left Back',   goals: 81 },
+    { name: 'Bella',  club: 'Daystar-women',    position: 'Left Back',   goals: 81 },
     { name: 'Mercy Achieng',  club: 'daystar-women', position: 'Centre Back', goals: 74 },
     { name: 'Diana Nafula',   club: 'nairobi-water', position: 'Right Wing',  goals: 66 },
     { name: 'Sharon Chebet',  club: 'ku-ladies',     position: 'Pivot',       goals: 58 },
@@ -193,9 +193,9 @@ export default function statistics() {
 
       <!-- ===== TOP SCORERS — ONE TABLE PER COMPETITION ===== -->
       <div>
-        <h2 class="section-title mb-5">Top Scorers — Overall</h2>
+        <h2 class="section-title mb-5">Top Scorers </h2>
         <p class="text-sm text-slate-500 mb-5">
-          Each competition has its own table — players are only ranked against
+        
           players in the same competition.
         </p>
 
