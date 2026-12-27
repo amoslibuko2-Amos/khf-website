@@ -9,8 +9,8 @@
    the file. Plain CSS custom properties — they work in every
    browser and on every page (home, about, gallery, statistics…).
 
-   The banner photo (About / Gallery / … ) has no colour on top of it:
-   --page-hero-fade is transparent by default.
+   The banner photo (About / Gallery / … ) is never colour-washed;
+   only a neutral black scrim keeps the white words readable.
 ========================================================== */
 
 :root {
@@ -50,22 +50,40 @@
   --hero-lead-size: clamp(1rem, .55vw + .9rem, 1.1875rem);
   --hero-lead-size-sm: clamp(.95rem, .5rem + .9vw, 1.0625rem);
 
-  /* homepage gold label + the rule that carries it to the right */
-  --kicker-size: clamp(.9375rem, .5rem + 1.35vw, 2.125rem);
-  --kicker-tracking: clamp(1.5px, .45vw + .6px, 7px);
+  /* homepage gold label + the rule that carries it to the right.
+     The label is large enough to run across the hero and the gold rule
+     fills whatever space is left, so the line reaches the right edge. */
+  --kicker-size: clamp(1rem, .4rem + 2.6vw, 3.25rem);
+  --kicker-tracking: clamp(1.5px, .45vw + .6px, 8px);
   --kicker-gap: clamp(.65rem, 1.1vw, 1.25rem);
   --kicker-rule: clamp(2px, .16vw + 1px, 4px);
-  --kicker-rule-opacity: .55;
+  --kicker-rule-opacity: .75;
 
-  /* banner photo (page-hero) — NOTHING is laid over the picture.
-     transparent = zero colour on top of the photo (the default).
-     If a very bright photo ever makes the white title hard to read,
-     change this to rgba(0,0,0,.22) to add a soft dark fade at the bottom. */
+  /* banner photo (page-hero) — a NEUTRAL see-through scrim, not a colour.
+     It is pure black at low strength on the text side and fades to nothing
+     on the right, so the white words stay readable while the photo still
+     shows. No maroon, no tint. Set to none to remove it completely. */
+  --page-hero-scrim: linear-gradient(
+    90deg,
+    rgba(0,0,0,.82) 0%,
+    rgba(0,0,0,.64) 34%,
+    rgba(0,0,0,.26) 68%,
+    rgba(0,0,0,0) 100%
+  );
+
+  /* same idea on phones, where the words sit across the whole width */
+  --page-hero-scrim-phone: linear-gradient(
+    180deg,
+    rgba(0,0,0,.62) 0%,
+    rgba(0,0,0,.72) 100%
+  );
+
+  /* optional extra dark fade at the very bottom of the banner */
   --page-hero-fade: transparent;
   --page-hero-fade-start: 62%;
 
   /* readable text on photos */
-  --hero-text-shadow: 0 2px 12px rgba(0,0,0,.4);
+  --hero-text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.45);
 }
 
 
@@ -301,17 +319,20 @@
     background-position: center;
   }
 
-  /* No colour is painted over the photo: --page-hero-fade is transparent,
-     so this layer is invisible. It stays here only so a fade can be
-     switched back on from the tokens (section 0) without touching rules. */
+  /* Neutral scrim (black only, never a brand colour) behind the words.
+     It is strongest on the left where the title sits and fades to
+     nothing on the right, so the photo stays clear. Both layers come
+     from tokens in section 0. */
   .page-hero::after {
     content: '';
     @apply absolute inset-0 pointer-events-none;
-    background: linear-gradient(
-      180deg,
-      transparent 0 var(--page-hero-fade-start),
-      var(--page-hero-fade) 100%
-    );
+    background-image:
+      var(--page-hero-scrim),
+      linear-gradient(
+        180deg,
+        transparent 0 var(--page-hero-fade-start),
+        var(--page-hero-fade) 100%
+      );
   }
 
   .page-hero > * {
@@ -1025,18 +1046,39 @@ section {
 
 /* ==========================================
    13. PAGE-HERO TEXT ON A PHOTO
-   The maroon wash that used to cover the
-   banner photo is gone — see .page-hero in
-   section 2. Nothing is painted on top of the
-   photo now: --page-hero-fade is transparent
-   in section 0, so the picture shows as it is.
-   The only thing left is a soft text shadow,
-   so the white title stays readable.
+   The maroon wash is gone. The words were hard
+   to see on a bright photo, so the title and the
+   line under it are now pure white with a stronger
+   shadow, and a neutral black scrim (never a
+   colour) sits behind them — strong on the left,
+   gone on the right so the picture still shows.
+   Scrim strength lives in the tokens (section 0).
 ========================================== */
 
 .page-hero h1,
-.page-hero p {
+.page-hero p,
+.page-hero span,
+.page-hero small,
+.page-hero li,
+.page-hero a {
+  color: var(--khf-white);
+  opacity: 1;
   text-shadow: var(--hero-text-shadow);
+}
+
+.page-hero p,
+.page-hero span {
+  font-weight: 500;
+}
+
+/* on phones the words run the full width, so the scrim becomes a
+   simple top-to-bottom shade instead of a left-to-right one */
+
+@media (max-width: 768px) {
+
+  .page-hero::after {
+    background-image: var(--page-hero-scrim-phone);
+  }
 }
 
 /* ==========================================
