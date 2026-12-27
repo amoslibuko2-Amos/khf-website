@@ -2,13 +2,7 @@ import { getClub, getCompetition } from '../data.js';
 
 /* ==========================================================================
  * TOP SCORERS — SEPARATED BY COMPETITION
- * --------------------------------------------------------------------------
- * Your site has three competitions (slugs from data.js):
- *
- *   'premier-men'   → Premier League Men
- *   'premier-women' → Premier League Women
- *   'national-men'  → National League Men
- *
+ 
  * Every competition has its OWN top-scorers table (its own overall ranking).
  * Players from different competitions are NEVER mixed in one table — a
  * Premier League Men player is only ranked against other Premier League Men
@@ -24,14 +18,10 @@ import { getClub, getCompetition } from '../data.js';
  *   Put the line under the right competition:
  *     { name: 'Full Name', club: 'club-slug', position: 'Left Back', goals: 12 }
  *
- *   · `club` is the club slug from data.js (e.g. 'ncpb-men', 'ku-ladies')
- *   · National League clubs are not in the clubs list yet, so those lines
- *     also carry `team: 'KCB'` — that label is shown when the slug cannot
- *     be found in data.js
+
  *   · tables sort themselves by goals — write the lines in any order
  *
- * ⚠ NOTE: names and figures below are placeholder examples — replace them
- *   with the real KHF figures whenever you have them.
+
  * ========================================================================== */
 const scorersByComp = {
 
