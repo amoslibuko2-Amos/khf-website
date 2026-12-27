@@ -207,11 +207,56 @@ export const partners = [
 ];
 
 // NOTE: the third gallery entry is a news article page, not an image file.
-export const gallery = [
-  'https://www.michezoafrika.com/newsimages/GSU-VS-THIKA-.JPG',
-  'https://www.michezoafrika.com/newsimages/COACH-MWATHI-2.JPG',
-  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9jpH1W08OMM4ce08BmR3IWlRLd9PeidfsdsPcSgrhaw&s=10',
+// ----------------------------------------------------------------------------
+// GALLERY — ONE ALBUM PER EVENT
+// Each album below is a single event, and `photos` holds every picture from
+// that event. The FIRST photo in the list is used as the album cover.
+//
+// To add an event: copy one album block and change the details.
+//   · id     → a short unique name, no spaces (e.g. 'gsu-vs-thika')
+//   · title  → the name shown on the album card
+//   · date   → optional, leave '' until you can confirm it ('2026-11-28')
+//   · venue  → optional, leave '' until you can confirm it ('Kaloleni')
+//   · photos → image links, one per line (add as many as you like)
+//
+// To add more photos to an existing event, just add more links to its
+// `photos` list — the photo count on the card updates by itself.
+// ----------------------------------------------------------------------------
+export const galleryAlbums = [
+  {
+    id: 'gsu-vs-thika',
+    title: 'GSU vs Thika',
+    date: '',
+    venue: '',
+    photos: [
+      'https://www.michezoafrika.com/newsimages/GSU-VS-THIKA-.JPG',
+    ],
+  },
+  {
+    id: 'coach-mwathi',
+    title: 'Coach Mwathi',
+    date: '',
+    venue: '',
+    photos: [
+      'https://www.michezoafrika.com/newsimages/COACH-MWATHI-2.JPG',
+    ],
+  },
+  {
+    // NOTE: the link below is a news article page, not an image file.
+    // Replace it with a real photo link (or delete this whole album).
+    id: 'news-media',
+    title: 'News & Media',
+    date: '',
+    venue: '',
+    photos: [
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9jpH1W08OMM4ce08BmR3IWlRLd9PeidfsdsPcSgrhaw&s=10',
+    ],
+  },
 ];
+
+// Flat list of every photo (the old `gallery` export still works exactly as
+// before for any page that only wants plain image links).
+export const gallery = galleryAlbums.flatMap((album) => album.photos);
 
 // ============================================================================
 // HELPERS — use these in components instead of comparing names
