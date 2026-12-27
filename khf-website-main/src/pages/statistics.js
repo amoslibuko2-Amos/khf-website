@@ -1,7 +1,7 @@
 import { getClub, getCompetition } from '../data.js';
 
 /* ==========================================================================
- * TOP SCORERS — GROUPED BY COMPETITION
+ * TOP SCORERS — SEPARATED BY COMPETITION
  * --------------------------------------------------------------------------
  * Your site has three competitions (slugs from data.js):
  *
@@ -9,12 +9,15 @@ import { getClub, getCompetition } from '../data.js';
  *   'premier-women' → Premier League Women
  *   'national-men'  → National League Men
  *
+ * Every competition has its OWN top-scorers table (its own overall ranking).
+ * Players from different competitions are NEVER mixed in one table — a
+ * Premier League Men player is only ranked against other Premier League Men
+ * players, and so on.
+ *
  * Every scorer is written ONCE, inside their competition list in
  * `scorersByComp` below. From that single place the page builds:
  *
  *   · one TOP SCORERS table per competition
- *   · one OVERALL table that merges all competitions (with a competition
- *     badge so you can see where each player plays)
  *   · the BEST GOALKEEPERS table
  *
  * HOW TO ADD A PLAYER
@@ -71,14 +74,6 @@ const byGoals = (a, b) => b.goals - a.goals;
    If the slug is unknown, the slug itself is shown. */
 const compName = (slug) => getCompetition(slug)?.name ?? slug;
 
-/* Short label for the Overall table badge:
-   'Premier League Men' → 'Premier Men', 'National League Men' → 'National Men' */
-const compShort = (slug) => compName(slug).replace('League', '').replace(/\s+/g, ' ').trim();
-
-/* Colour of the competition badge (reuses the tag colours already in style.css) */
-const compTagClass = (slug) =>
-  slug === 'premier-women' ? 'tag-women' : slug === 'national-men' ? 'tag-national' : 'tag-league';
-
 /* Club slug → short club name (e.g. 'gsu-men' → 'GSU').
    When the slug is not in the clubs list (National League), the player's own
    `team` label is used; if that is missing too, the slug itself is shown. */
@@ -90,21 +85,16 @@ const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/* ------------------------- The derived leaderboards -------------------- */
+/* ------------------------- The per-competition lists ------------------- */
 
-/* Sorted top-scorers list for each competition (each player also remembers
-   which competition they came from — needed by the Overall table). */
+/* Each competition's top scorers, sorted by goals (highest first).
+   Each competition is its own list — nothing is merged between competitions. */
 const sortedByComp = Object.fromEntries(
   competitionOrder.map((slug) => [
     slug,
-    [...(scorersByComp[slug] ?? [])].sort(byGoals).map((p) => ({ ...p, comp: slug })),
+    [...(scorersByComp[slug] ?? [])].sort(byGoals),
   ])
 );
-
-/* OVERALL = every competition merged into one list, highest goals first */
-const overallScorers = competitionOrder
-  .flatMap((slug) => sortedByComp[slug])
-  .sort(byGoals);
 
 /* BEST GOALKEEPERS */
 const keepers = [
@@ -118,8 +108,8 @@ const topKeepers = [...keepers].sort(bySaves);
 /* ----------------------------- Table builders -------------------------- */
 
 /* Builds a top-scorers table from a list of players.
-   `showComp` adds a Competition badge column (used by the Overall table). */
-function scorersTable(rows, { showComp = false } = {}) {
+   Each competition has its own table, so no competition badge is needed. */
+function scorersTable(rows) {
   if (!rows.length) {
     return `<p class="text-sm text-slate-500 py-6 text-center">No scorer figures recorded yet.</p>`;
   }
@@ -132,7 +122,6 @@ function scorersTable(rows, { showComp = false } = {}) {
                 <th>#</th>
                 <th>Player</th>
                 <th>Club</th>
-                ${showComp ? '<th>Competition</th>' : ''}
                 <th>Goals</th>
               </tr>
             </thead>
@@ -144,11 +133,6 @@ function scorersTable(rows, { showComp = false } = {}) {
                 <td class="font-bold">${i + 1}</td>
                 <td class="font-medium">${esc(p.name)}</td>
                 <td class="text-slate-500">${esc(clubName(p))}</td>
-                ${
-                  showComp
-                    ? `<td><span class="tag ${compTagClass(p.comp)}">${esc(compShort(p.comp))}</span></td>`
-                    : ''
-                }
                 <td class="font-bold">${p.goals}</td>
               </tr>`
                 )
@@ -190,14 +174,17 @@ function keepersTable(rows) {
 /* ----------------------------------------------------------------------- */
 
 export default function statistics() {
-  /* One panel per competition */
+  /* One panel per competition — each with its own overall top-scorers table */
   const competitionPanels = competitionOrder
     .map(
       (slug) => `
           <div class="panel">
-            <h3 class="font-head text-xl font-bold uppercase tracking-wide text-[#64133f] mb-3">
+            <h3 class="font-head text-xl font-bold uppercase tracking-wide text-[#64133f] mb-1">
               ${esc(compName(slug))}
             </h3>
+            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
+              Overall top scorers
+            </p>
             ${scorersTable(sortedByComp[slug])}
           </div>`
     )
@@ -216,17 +203,14 @@ export default function statistics() {
 
       <!-- ===== TOP SCORERS — ONE TABLE PER COMPETITION ===== -->
       <div>
-        <h2 class="section-title mb-5">Top Scorers</h2>
+        <h2 class="section-title mb-5">Top Scorers — Overall</h2>
+        <p class="text-sm text-slate-500 mb-5">
+          Each competition has its own table — players are only ranked against
+          players in the same competition.
+        </p>
 
         <div class="grid gap-6 lg:grid-cols-3">
 ${competitionPanels}
-        </div>
-
-        <div class="panel mt-6">
-          <h3 class="font-head text-xl font-bold uppercase tracking-wide text-[#64133f] mb-3">
-            Overall — All Competitions
-          </h3>
-          ${scorersTable(overallScorers, { showComp: true })}
         </div>
       </div>
 
