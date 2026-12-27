@@ -1,4 +1,3 @@
-
 export default function home() {
   return `
   <!-- HERO -->
@@ -13,12 +12,16 @@ export default function home() {
 
     <div class="absolute inset-0 bg-gradient-to-r from-khf-black/95 via-khf-black/65 to-khf-black/20"></div>
 
-    <div class="relative container-x text-white py-16 max-w-3xl">
-      <p class="text-khf-gold font-bold uppercase tracking-[3px] text-xs mb-4">
-        Kenya Handball Federation
-      </p>
+    <div class="relative container-x text-white py-16">
+      <!-- KENYA HANDBALL FEDERATION — bigger, and the gold line stretches it across to the right -->
+      <div class="flex items-center gap-3 md:gap-5 mb-5">
+        <p class="text-khf-gold font-extrabold uppercase tracking-[2px] sm:tracking-[5px] md:tracking-[7px] text-sm sm:text-xl md:text-2xl lg:text-3xl leading-tight sm:whitespace-nowrap">
+          Kenya Handball Federation
+        </p>
+        <span aria-hidden="true" class="hidden md:block h-[2px] flex-1 rounded-full bg-khf-gold/50"></span>
+      </div>
 
-      <h1 class="font-head text-5xl md:text-7xl uppercase leading-none mb-5">
+      <h1 class="font-head text-6xl md:text-7xl lg:text-8xl uppercase leading-[0.95] mb-5">
         Passion. Performance. Pride.
       </h1>
 
