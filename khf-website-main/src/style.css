@@ -53,7 +53,7 @@
   /* homepage gold label + the rule that carries it to the right.
      The label is large enough to run across the hero and the gold rule
      fills whatever space is left, so the line reaches the right edge. */
-  --kicker-size: clamp(1rem, .4rem + 2.6vw, 3.25rem);
+  --kicker-size: clamp(1.05rem, .4rem + 3.4vw, 4.25rem);
   --kicker-tracking: clamp(1.5px, .45vw + .6px, 8px);
   --kicker-gap: clamp(.65rem, 1.1vw, 1.25rem);
   --kicker-rule: clamp(2px, .16vw + 1px, 4px);
