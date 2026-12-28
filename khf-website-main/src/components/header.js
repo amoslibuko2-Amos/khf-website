@@ -1,4 +1,3 @@
-
 const links = [
   { href: '#/', label: 'Home' },
   { href: '#/about', label: 'About KHF' },
@@ -31,26 +30,32 @@ export function header(activePath) {
     </div>
   </div>
   <header class="sticky top-0 z-40 bg-khf-black/95 backdrop-blur border-b-2 border-khf-red">
-    <div class="container-x flex items-center justify-between gap-4 py-2.5 flex-wrap">
-      <a href="#/" class="flex items-center gap-2.5">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL5MMx4mFSH-86-XpVUBpgGr3f7yhkn-wShhgewEe5Tw&s=10" alt="KHF" class="w-11 h-11 rounded-full object-contain bg-white p-0.5 border-2 border-white shrink-0" />
-        <div class="leading-tight">
-          <strong class="block text-white font-head text-lg tracking-wide">Kenya Handball</strong>
-          <span class="block text-khf-red text-[10px] font-semibold tracking-[2px] uppercase">Federation</span>
-        </div>
-      </a>
-      <button id="navToggle" aria-label="Toggle menu" aria-expanded="false" class="md:hidden flex flex-col gap-1 p-2">
+    <div class="container-x flex items-center justify-between gap-3 py-2.5 flex-wrap">
+
+      <!-- LEFT: menu button (mobile) -->
+      <button id="navToggle" aria-label="Toggle menu" aria-controls="mainNav" aria-expanded="false" class="order-1 md:hidden flex flex-col gap-1 p-2">
         <span class="w-6 h-0.5 bg-white rounded"></span>
         <span class="w-6 h-0.5 bg-white rounded"></span>
         <span class="w-6 h-0.5 bg-white rounded"></span>
       </button>
-      <nav id="mainNav" class="hidden md:flex md:items-center md:flex-wrap gap-0.5 w-full md:w-auto order-3 md:order-2">
+
+      <!-- LEFT: navigation -->
+      <nav id="mainNav" class="hidden md:flex md:items-center md:flex-wrap gap-0.5 order-3 md:order-1 w-full md:w-auto md:flex-1 md:min-w-0">
         ${links.map(l => {
           const clean = l.href.replace('#/', '').replace('#', '');
           const active = (activePath || '') === clean;
           return `<a href="${l.href}" class="block text-[12.5px] font-medium px-2.5 py-2 rounded ${active ? 'text-white bg-white/10' : 'text-slate-200 hover:bg-white/10 hover:text-white'}">${l.label}</a>`;
         }).join('')}
       </nav>
+
+      <!-- RIGHT: logo + name -->
+      <a href="#/" class="order-2 flex items-center gap-2.5 shrink-0 ml-auto">
+        <div class="leading-tight text-right">
+          <strong class="block text-white font-head text-lg tracking-wide">Kenya Handball</strong>
+          <span class="block text-khf-red text-[10px] font-semibold tracking-[2px] uppercase">Federation</span>
+        </div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL5MMx4mFSH-86-XpVUBpgGr3f7yhkn-wShhgewEe5Tw&s=10" alt="KHF" class="w-11 h-11 rounded-full object-contain bg-white p-0.5 border-2 border-white shrink-0" />
+      </a>
     </div>
   </header>`;
 }
