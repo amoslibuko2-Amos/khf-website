@@ -1,3 +1,4 @@
+
 const links = [
   { href: '#/', label: 'Home' },
   { href: '#/about', label: 'About KHF' },
@@ -47,7 +48,7 @@ export function header(activePath) {
         ${links.map(l => {
           const clean = l.href.replace('#/', '').replace('#', '');
           const active = (activePath || '') === clean;
-          return <a href="${l.href}" class="block text-[12.5px] font-medium px-2.5 py-2 rounded ${active ? 'text-white bg-white/10' : 'text-slate-200 hover:bg-white/10 hover:text-white'}">${l.label}</a>;
+          return `<a href="${l.href}" class="block text-[12.5px] font-medium px-2.5 py-2 rounded ${active ? 'text-white bg-white/10' : 'text-slate-200 hover:bg-white/10 hover:text-white'}">${l.label}</a>`;
         }).join('')}
       </nav>
     </div>
