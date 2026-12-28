@@ -2,16 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ==========================================================
-   0. DESIGN TOKENS
-   Change a value here ONCE and every rule that uses it follows.
-   No brand colour or headline size is typed again further down
-   the file. Plain CSS custom properties — they work in every
-   browser and on every page (home, about, gallery, statistics…).
-
-   The banner photo (About / Gallery / … ) is never colour-washed;
-   only a neutral black scrim keeps the white words readable.
-========================================================== */
 
 :root {
 
