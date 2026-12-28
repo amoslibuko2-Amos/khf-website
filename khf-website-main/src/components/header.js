@@ -1,4 +1,3 @@
-
 const links = [
   { href: '#/', label: 'Home' },
   { href: '#/about', label: 'About KHF' },
@@ -30,64 +29,27 @@ export function header(activePath) {
       </div>
     </div>
   </div>
-
   <header class="sticky top-0 z-40 bg-khf-black/95 backdrop-blur border-b-2 border-khf-red">
-
-    <div class="container-x max-w-none w-[96%] flex items-center justify-between gap-4 py-3 flex-nowrap">
-
-      <!-- LOGO: FAR LEFT -->
-      <a href="#/" class="flex items-center gap-2.5 shrink-0">
-        <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL5MMx4mFSH-86-XpVUBpgGr3f7yhkn-wShhgewEe5Tw&s=10"
-          alt="Kenya Handball Federation"
-          class="w-11 h-11 rounded-full object-contain bg-white p-0.5 border-2 border-white shrink-0"
-        />
+    <div class="container-x flex items-center justify-between gap-4 py-2.5 flex-wrap">
+      <a href="#/" class="flex items-center gap-2.5">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL5MMx4mFSH-86-XpVUBpgGr3f7yhkn-wShhgewEe5Tw&s=10" alt="KHF" class="w-11 h-11 rounded-full object-contain bg-white p-0.5 border-2 border-white shrink-0" />
         <div class="leading-tight">
-          <strong class="block text-white font-head text-lg tracking-wide">
-            Kenya Handball
-          </strong>
-          <span class="block text-khf-red text-[10px] font-semibold tracking-[2px] uppercase">
-            Federation
-          </span>
+          <strong class="block text-white font-head text-lg tracking-wide">Kenya Handball</strong>
+          <span class="block text-khf-red text-[10px] font-semibold tracking-[2px] uppercase">Federation</span>
         </div>
       </a>
-
-      <!-- MOBILE MENU BUTTON -->
-      <button
-        id="navToggle"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        class="lg:hidden flex flex-col gap-1 p-2 shrink-0"
-      >
+      <button id="navToggle" aria-label="Toggle menu" aria-expanded="false" class="md:hidden flex flex-col gap-1 p-2">
         <span class="w-6 h-0.5 bg-white rounded"></span>
         <span class="w-6 h-0.5 bg-white rounded"></span>
         <span class="w-6 h-0.5 bg-white rounded"></span>
       </button>
-
-      <!-- NAVIGATION: FAR RIGHT -->
-      <nav
-        id="mainNav"
-        class="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:flex-nowrap lg:overflow-x-auto gap-0.5 w-full lg:w-auto order-3 lg:order-2"
-      >
+      <nav id="mainNav" class="hidden md:flex md:items-center md:flex-wrap gap-0.5 w-full md:w-auto order-3 md:order-2">
         ${links.map(l => {
           const clean = l.href.replace('#/', '').replace('#', '');
           const active = (activePath || '') === clean;
-
-          return `
-            <a
-              href="${l.href}"
-              class="block text-[12px] font-semibold px-2 py-2 rounded whitespace-nowrap ${
-                active
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-200 hover:bg-white/10 hover:text-white'
-              }"
-            >
-              ${l.label}
-            </a>
-          `;
+          return <a href="${l.href}" class="block text-[12.5px] font-medium px-2.5 py-2 rounded ${active ? 'text-white bg-white/10' : 'text-slate-200 hover:bg-white/10 hover:text-white'}">${l.label}</a>;
         }).join('')}
       </nav>
-
     </div>
   </header>`;
 }
