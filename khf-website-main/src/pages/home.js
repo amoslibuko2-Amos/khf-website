@@ -11,7 +11,7 @@ export default function home() {
     <div class="absolute inset-0">
       <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-100 transition-opacity duration-1000" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSM3w49Er1Y95mE4dY8isNcI__ICyMRlqDXgWeaKp2Q0g&s=10')"></div>
       <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-1000" style="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgeHYcxip_V17GjYB5k_QiJeK8mWOrLtfTTiM4GOkNkw&s=10')"></div>
-      <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-1000" style="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn9TCDEBzFOXjBTAzjq5gZZKlQ17sAyXnTanYvuMzIBw&s=10')"></div>
+      <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-1000" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShiMsNnFuXImkZl2z0Djj8y9WrKcDLbXaxiW8W8etxxg&s=10')"></div>
     </div>
     <div class="absolute inset-0 bg-gradient-to-r from-khf-black/95 via-khf-black/65 to-khf-black/20"></div>
     <div class="relative container-x text-white py-16 max-w-3xl">
