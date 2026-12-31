@@ -2,100 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ==========================================================================
-   KENYA HANDBALL FEDERATION — stylesheet
-   1 tokens · 2 base · 3 components · 4 header · 5 homepage hero
-   6 albums · 7 motion · 8 responsive
+/* ==========================================
+   KENYA HANDBALL FEDERATION
+   MODERN WEBSITE DESIGN
+   (works on phones, tablets, laptops, TVs)
+========================================== */
 
-   Every colour and heading size lives in section 1 and is used through the
-   variables — there is no second copy of a number anywhere else in this file.
-   ========================================================================== */
+/* 1. GLOBAL STYLING */
 
-/* 1 ─ TOKENS ──────────────────────────────────────────────────────────── */
-:root {
-  /* brand colours */
-  --khf-maroon: #64133f;
-  --khf-maroon-deep: #4d0d2e;
-  --khf-maroon-mid: #5a1035;
-  --khf-maroon-bright: #721440;
-  --khf-crimson: #bb1028;
-  --khf-crimson-dark: #8f0c23;
-  --khf-red: #e31837;
-  --khf-gold: hsl(14, 96%, 48%);
-  --khf-green: #15803d;
-  --khf-ink: #202a27;
-  --khf-ink-text: #291322;
-  --khf-paper: #f5f6f4;
-  --khf-white: #ffffff;
-  --khf-cream: #f5e7ef;
-  --khf-blush: #f6e9f0;
-  --khf-line: #e9dfe5;
-  --khf-line-soft: #f0e8ed;
-  --khf-tint: #fdfafb;
-  --khf-tint-accent: #fff1f3;
-  --khf-muted: #7a6a75;
-  --khf-photo-bg: #f3eef1;
-
-  /* headline sizes — one fluid value each, no per-breakpoint copies */
-  --home-title: clamp(2.4rem, 1.2rem + 7.5vw, 8rem);
-  --home-title-tracking: -2px;
-  --home-title-tracking-tablet: -1.5px;
-  --home-title-tracking-phone: -1px;
-  --page-title: clamp(2.4rem, 1.2rem + 5vw, 6.25rem);
-  --page-title-tracking: -1.5px;
-  --page-title-tracking-sm: -.6px;
-  --section-title-size: clamp(1.3rem, 1rem + 1.5vw, 2.25rem);
-  --hero-lead-size: clamp(1rem, .55vw + .9rem, 1.1875rem);
-  --hero-lead-size-sm: clamp(.95rem, .5rem + .9vw, 1.0625rem);
-
-  /* homepage gold label + the rule that carries it to the right edge */
-  --kicker-size: clamp(1.05rem, .4rem + 3.4vw, 4.25rem);
-  --kicker-tracking: clamp(1.5px, .45vw + .6px, 8px);
-  --kicker-gap: clamp(.65rem, 1.1vw, 1.25rem);
-  --kicker-rule: clamp(2px, .16vw + 1px, 4px);
-  --kicker-rule-opacity: .75;
-
-  /* neutral (black only) scrim behind banner text — strong on the left,
-     gone on the right so the photograph still shows. No colour wash. */
-  --page-hero-scrim: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.64) 34%, rgba(0,0,0,.26) 68%, rgba(0,0,0,0) 100%);
-  --page-hero-scrim-phone: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.72) 100%);
-  --page-hero-fade: transparent;
-  --page-hero-fade-start: 62%;
-  --hero-text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.45);
-}
-
-/* 2 ─ BASE ────────────────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;           /* in-page jumps clear the sticky header */
-    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;        /* keeps in-page jumps clear of the sticky header */
+    -webkit-text-size-adjust: 100%;  /* stops iPhone inflating text when rotated */
     text-size-adjust: 100%;
-    overflow-x: clip;                   /* no sideways wobble on phones */
+    overflow-x: clip;                /* no sideways wobble on phones */
   }
 
   body {
-    background: var(--khf-paper);
-    color: var(--khf-ink-text);
-    font: 16px/1.5 Arial, Helvetica, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-[#f5f6f4] text-[#291322] antialiased;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
     min-height: 100vh;
-    min-height: 100dvh;                 /* real height on phones with browser bars */
-    overflow-x: clip;                   /* clip, not hidden: the sticky header keeps working */
+    min-height: 100dvh;              /* real visible height on phones with browser bars */
+    overflow-x: clip;                /* clip (not hidden) so the sticky header keeps working */
     overscroll-behavior-x: none;
   }
 
-  h1, h2, h3, h4, .font-head { font-family: Arial, Helvetica, sans-serif; overflow-wrap: break-word; }
-  img, svg, video, iframe { max-width: 100%; }
-  img { height: auto; }
-  a, button, [role="button"], label, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 3px solid var(--khf-green); outline-offset: 3px; }
+  h1, h2, h3, h4, .font-head {
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-wrap: break-word;
+  }
+
+  img, svg, video, iframe {
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  /* instant, delay-free taps on touch screens */
+  a, button, [role="button"], label, summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid #15803d;
+    outline-offset: 3px;
+  }
 }
 
-/* 3 ─ COMPONENTS ──────────────────────────────────────────────────────── */
+/* 2. REUSABLE COMPONENTS */
+
 @layer components {
-  /* layout */
+
   .container-x {
     @apply w-[92%] max-w-[1240px] mx-auto;
     padding-left: env(safe-area-inset-left, 0px);
@@ -103,126 +66,241 @@
   }
 
   .section-title {
-    @apply font-head font-bold uppercase tracking-wide relative pl-4;
-    color: var(--khf-maroon);
-    font-size: var(--section-title-size);
+    @apply font-head text-2xl md:text-3xl font-bold uppercase tracking-wide relative pl-4;
+    color: #64133f;
+    font-size: clamp(1.3rem, 1rem + 1.5vw, 1.875rem);
     line-height: 1.2;
   }
+
   .section-title::before {
     content: '';
     @apply absolute left-0 top-[15%] bottom-[15%] w-[5px] rounded;
-    background: var(--khf-crimson);
+    background: #bb1028;
   }
 
-  /* buttons */
+  /* Buttons */
+
   .btn {
     @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full font-semibold text-sm transition duration-200;
     line-height: 1.2;
     text-align: center;
   }
-  .btn-primary { @apply btn text-white shadow-md; background: var(--khf-crimson); }
-  .btn-primary:hover { @apply shadow-lg; background: var(--khf-crimson-dark); transform: translateY(-2px); }
-  .btn-ghost { @apply btn text-white border border-white/30; background: rgba(255,255,255,.12); backdrop-filter: blur(5px); }
-  .btn-ghost:hover { background: var(--khf-crimson); border-color: var(--khf-crimson); color: #fff; transform: translateY(-2px); }
 
-  /* surfaces */
-  .card { @apply bg-white rounded-xl border shadow-sm hover:shadow-lg transition overflow-hidden; border-color: var(--khf-line); }
-  .panel { @apply bg-white rounded-xl border shadow-sm p-5; border-color: var(--khf-line); }
-
-  /* tags */
-  .tag { @apply inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded; }
-  .tag-league { @apply tag; background: var(--khf-blush); color: var(--khf-maroon); }
-  .tag-women { @apply tag bg-pink-100 text-pink-800; }
-  .tag-national { @apply tag bg-green-100 text-green-800; }
-  .tag-dev { @apply tag bg-amber-100 text-amber-800; }
-
-  /* fixtures */
-  .fixture {
-    @apply border border-l-[3px] rounded-lg p-3 transition space-y-1;
-    border-color: var(--khf-line);
-    border-left-color: var(--khf-crimson);
+  .btn-primary {
+    @apply btn text-white shadow-md;
+    background: #bb1028;
   }
-  .fixture:hover { background: var(--khf-tint); }
 
-  /* match status pills */
-  .status-scheduled { @apply text-[11px] font-bold uppercase tracking-wide text-sky-800 bg-sky-100 px-2.5 py-1 rounded-full self-start; }
-  .status-live      { @apply text-[11px] font-bold uppercase tracking-wide text-white bg-red-600 px-2.5 py-1 rounded-full self-start animate-pulse; }
-  .status-completed { @apply text-[11px] font-bold uppercase tracking-wide text-green-800 bg-green-100 px-2.5 py-1 rounded-full self-start; }
-  .status-postponed { @apply text-[11px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full self-start; }
-  .status-cancelled { @apply text-[11px] font-bold uppercase tracking-wide text-red-800 bg-red-100 px-2.5 py-1 rounded-full self-start; }
+  .btn-primary:hover {
+    background: #8f0c23;
+    @apply shadow-lg;
+    transform: translateY(-2px);
+  }
 
-  /* tables */
-  .table-mini { @apply w-full border-collapse; }
+  .btn-ghost {
+    @apply btn text-white border border-white/30;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(5px);
+  }
+
+  .btn-ghost:hover {
+    background: #bb1028;
+    border-color: #bb1028;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* Cards */
+
+  .card {
+    @apply bg-white rounded-xl border shadow-sm hover:shadow-lg transition overflow-hidden;
+    border-color: #e9dfe5;
+  }
+
+  .panel {
+    @apply bg-white rounded-xl border shadow-sm p-5;
+    border-color: #e9dfe5;
+  }
+
+  /* Tags */
+
+  .tag {
+    @apply inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded;
+  }
+
+  .tag-league {
+    @apply tag;
+    background: #f6e9f0;
+    color: #64133f;
+  }
+
+  .tag-women {
+    @apply tag bg-pink-100 text-pink-800;
+  }
+
+  .tag-national {
+    @apply tag bg-green-100 text-green-800;
+  }
+
+  .tag-dev {
+    @apply tag bg-amber-100 text-amber-800;
+  }
+
+  /* Fixtures */
+
+  .fixture {
+    @apply border border-l-[3px] rounded-lg p-3 hover:bg-[#fdfafb] transition space-y-1;
+    border-color: #e9dfe5;
+    border-left-color: #bb1028;
+  }
+
+  /* Match statuses */
+
+  .status-scheduled {
+    @apply text-[11px] font-bold uppercase tracking-wide text-sky-800 bg-sky-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  .status-live {
+    @apply text-[11px] font-bold uppercase tracking-wide text-white bg-red-600 px-2.5 py-1 rounded-full self-start animate-pulse;
+  }
+
+  .status-completed {
+    @apply text-[11px] font-bold uppercase tracking-wide text-green-800 bg-green-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  .status-postponed {
+    @apply text-[11px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  .status-cancelled {
+    @apply text-[11px] font-bold uppercase tracking-wide text-red-800 bg-red-100 px-2.5 py-1 rounded-full self-start;
+  }
+
+  /* Tables */
+
+  .table-mini {
+    @apply w-full border-collapse;
+  }
+
   .table-mini th {
     @apply text-left text-[11px] uppercase tracking-wide font-bold pb-2 px-2 whitespace-nowrap;
-    background: var(--khf-maroon);
-    color: #fff;
-    border-bottom: 2px solid var(--khf-crimson);
+    background: #64133f;
+    color: white;
+    border-bottom: 2px solid #bb1028;
   }
-  .table-mini td { @apply py-2 px-2 text-sm border-b tabular-nums; border-color: var(--khf-line-soft); }
-  .table-mini tbody tr:nth-child(even) td { background: var(--khf-tint); }
-  .table-mini tbody tr:hover td { background: var(--khf-tint-accent); }
-  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-  /* inner page banner (photo + neutral scrim + white text) */
-  .page-hero { @apply text-white py-16 relative overflow-hidden; background: var(--khf-ink); border-bottom: 4px solid var(--khf-green); }
+  .table-mini td {
+    @apply py-2 px-2 text-sm border-b tabular-nums;
+    border-color: #f0e8ed;
+  }
+
+  .table-mini tbody tr:nth-child(even) td {
+    background: #fdfafb;
+  }
+
+  .table-mini tbody tr:hover td {
+    background: #fff1f3;
+  }
+
+  /* Optional wrapper if you ever want a table to scroll on its own */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Other page banners */
+
+  .page-hero {
+    @apply text-white py-16 relative overflow-hidden;
+    background: #64133f;
+    border-bottom: 4px solid #15803d;
+  }
+
   .page-hero::before {
     content: '';
-    @apply absolute inset-0;
-    background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCDSVCy-cTTbI-kza50Zt5NfeM-X7UkOsuojBLjORRoQ&s=10') center / cover no-repeat;
+    @apply absolute inset-0 opacity-30;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCDSVCy-cTTbI-kza50Zt5NfeM-X7UkOsuojBLjORRoQ&s=10');
+    background-size: cover;
+    background-position: center;
   }
+
   .page-hero::after {
     content: '';
-    @apply absolute inset-0 pointer-events-none;
-    background-image: var(--page-hero-scrim), linear-gradient(180deg, transparent 0 var(--page-hero-fade-start), var(--page-hero-fade) 100%);
+    @apply absolute inset-0;
+    background: linear-gradient(
+      105deg,
+      rgba(77,13,46,.78),
+      rgba(102,17,61,.48),
+      rgba(102,17,61,.20)
+    );
   }
-  .page-hero > * { @apply relative z-10; }
-  .page-hero h1 { font-size: var(--page-title); line-height: .95; letter-spacing: var(--page-title-tracking); max-width: none; }
-  .page-hero h1, .page-hero p, .page-hero span, .page-hero small, .page-hero li, .page-hero a {
-    color: var(--khf-white);
-    opacity: 1;
-    text-shadow: var(--hero-text-shadow);
-  }
-  .page-hero p, .page-hero span { font-weight: 500; }
 
-  /* footer */
+  .page-hero > * {
+    @apply relative z-10;
+  }
+
+  /* Footer */
+
   .site-footer {
     @apply py-10;
-    background: var(--khf-ink);
-    color: var(--khf-cream);
-    border-top: 4px solid var(--khf-crimson);
+    background: #202a27;
+    color: #f5e7ef;
+    border-top: 4px solid #bb1028;
     padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 0px));
   }
-  .site-footer a { @apply text-white underline underline-offset-2; }
-  .site-footer a:hover { color: var(--khf-red); }
+
+  .site-footer a {
+    @apply text-white underline underline-offset-2;
+  }
+
+  .site-footer a:hover {
+    color: #e31837;
+  }
 }
 
-/* 4 ─ HEADER (sticky + phone menu) ────────────────────────────────────── */
+/* ==========================================
+   3. HEADER  (sticky + phone menu)
+========================================== */
+
 header {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: linear-gradient(110deg, var(--khf-maroon-deep), var(--khf-maroon-bright)) !important;
-  color: #fff !important;
+  background: linear-gradient(
+    110deg,
+    #4d0d2e,
+    #721440
+  ) !important;
+
+  color: white !important;
   border-bottom: 0 !important;
   box-shadow: 0 4px 16px rgba(0,0,0,.16);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-/* Kenyan flag divider under the header */
+/* Kenyan-inspired header divider */
+
 header::after {
-  content: '';
+  content: "";
   display: block;
   width: 100%;
   height: 5px;
-  background: linear-gradient(to right,
-    var(--khf-white) 0 33%, var(--khf-crimson) 33% 67%,
-    var(--khf-white) 67% 75%, var(--khf-green) 75% 100%);
+
+  background: linear-gradient(
+    to right,
+    #ffffff 0 33%,
+    #bb1028 33% 67%,
+    #ffffff 67% 75%,
+    #15803d 75% 100%
+  );
 }
 
+/* Navigation links — comfortable to tap on a phone, crisp on a mouse */
+
 header nav a {
-  color: #fff !important;
+  color: white !important;
   border-radius: 7px;
   display: inline-flex;
   align-items: center;
@@ -231,32 +309,119 @@ header nav a {
   white-space: nowrap;
   transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
-header nav a:hover { background: rgba(255,255,255,.15); }
-header nav a:active { transform: scale(.97); }
+
+header nav a:hover {
+  background: rgba(255,255,255,.15);
+}
+
+header nav a:active {
+  transform: scale(.97);
+}
+
 header nav a.active,
-header nav a[aria-current="page"] { background: var(--khf-crimson) !important; color: #fff !important; }
+header nav a[aria-current="page"] {
+  background: #bb1028 !important;
+  color: white !important;
+}
 
-#navToggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+/* Hamburger button: always a 44px target */
 
-/* 5 ─ HOMEPAGE HERO ───────────────────────────────────────────────────── */
+#navToggle {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Laptops just above the breakpoint: keep all links on one tidy row */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  header nav a {
+    font-size: 14px;
+    padding: 8px 9px;
+  }
+}
+
+/* ----- Phones / small tablets: the menu opens as a scrollable panel ----- */
+
+@media (max-width: 1023px) {
+
+  #mainNav:not(.hidden) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px max(16px, env(safe-area-inset-left, 0px)) 16px max(16px, env(safe-area-inset-right, 0px));
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    background: linear-gradient(180deg, #5a1035, #721440);
+    border-bottom: 4px solid #bb1028;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 18px 34px rgba(0,0,0,.28);
+  }
+
+  #mainNav:not(.hidden) a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    white-space: normal;
+  }
+
+  #mainNav:not(.hidden) a.active,
+  #mainNav:not(.hidden) a[aria-current="page"] {
+    background: #bb1028 !important;
+  }
+}
+
+/* ==========================================
+   4. ACTUAL HOMEPAGE HERO
+   Targets the existing hero-slide section
+========================================== */
+
+/* Main hero section */
+
 section:has(.hero-slide) {
   position: relative;
   min-height: 85vh;
-  min-height: 85svh;                    /* small viewport: no jump when phone bars hide */
-  background: var(--khf-ink);
+  min-height: 85svh;      /* small viewport height = no jump when phone bars hide */
+  background: #202a27;
   overflow: hidden;
 }
 
-.hero-slide {
+/* Existing slideshow photographs */
+
+.hero-slide,
+section:has(.hero-slide) .hero-slide {
   background-size: cover !important;
-  background-position: center !important;
+  background-position: center center !important;
   transition: opacity 1s ease-in-out;
 }
 
-/* lighter, neutral dark overlay over the slideshow */
+/* Lighter dark overlay */
+
 section:has(.hero-slide) > .absolute.inset-0[class*="bg-gradient-to-r"] {
-  background: linear-gradient(90deg, rgba(12,12,12,.76) 0%, rgba(12,12,12,.46) 42%, rgba(12,12,12,.12) 100%) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(12,12,12,.76) 0%,
+    rgba(12,12,12,.46) 42%,
+    rgba(12,12,12,.12) 100%
+  ) !important;
 }
+
+/* Hero content */
 
 section:has(.hero-slide) .container-x {
   position: relative;
@@ -266,234 +431,536 @@ section:has(.hero-slide) .container-x {
   padding-bottom: 65px;
 }
 
-/* gold label + the rule that fills the rest of the row */
-section:has(.hero-slide) .container-x > div:first-child {
-  display: flex;
-  align-items: center;
-  gap: var(--kicker-gap);
-  margin-bottom: var(--kicker-gap);
-}
-section:has(.hero-slide) .container-x > p:first-child,
-section:has(.hero-slide) .container-x > div:first-child > p {
-  color: var(--khf-gold) !important;
-  font-size: var(--kicker-size);
+/* Federation label */
+
+section:has(.hero-slide) .container-x > p:first-child {
+  color: #ffc928 !important;
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: var(--kicker-tracking);
-  line-height: 1.15;
+  letter-spacing: 4px;
   text-transform: uppercase;
-}
-section:has(.hero-slide) .container-x > div:first-child > span {
-  flex: 1 1 auto;
-  min-width: 32px;
-  height: var(--kicker-rule);
-  border-radius: 999px;
-  background: var(--khf-gold);
-  opacity: var(--kicker-rule-opacity);
 }
 
+/* Main heading */
+
 section:has(.hero-slide) h1 {
-  color: #fff !important;
-  font-size: var(--home-title);
+  color: #ffffff !important;
+  font-size: clamp(2.4rem, 7vw, 6rem);
   font-weight: 900;
-  line-height: .95;
-  letter-spacing: var(--home-title-tracking);
+  line-height: 1.02;
+  letter-spacing: -2px;
   text-transform: uppercase;
-  max-width: none;
+  max-width: 900px;
   text-shadow: 0 3px 15px rgba(0,0,0,.25);
 }
 
+/* Hero description */
+
 section:has(.hero-slide) .container-x > p:not(:first-child) {
-  color: #fff !important;
-  font-size: var(--hero-lead-size);
+  color: #ffffff !important;
+  font-size: clamp(1rem, .55vw + .9rem, 1.1875rem);
   line-height: 1.6;
   max-width: 700px;
 }
 
+/* Three main hero buttons */
+
 section:has(.hero-slide) .btn-ghost {
-  background: var(--khf-crimson) !important;
-  color: #fff !important;
-  border: 1px solid var(--khf-crimson) !important;
+  background: #bb1028 !important;
+  color: white !important;
+  border: 1px solid #bb1028 !important;
   border-radius: 40px;
   padding: 14px 25px;
   font-size: 16px;
   font-weight: 800;
-  box-shadow: 0 5px 15px rgba(0,0,0,.2);
+  box-shadow: 0 5px 15px rgba(0,0,0,.20);
 }
+
 section:has(.hero-slide) .btn-ghost:hover {
-  background: var(--khf-crimson-dark) !important;
-  border-color: #fff !important;
+  background: #8f0c23 !important;
+  border-color: #ffffff !important;
   transform: translateY(-3px);
 }
 
-/* in-page anchors + the few Tailwind colour names the markup still uses */
-section { scroll-margin-top: 100px; }
-[id] { scroll-margin-top: 96px; }
-.bg-khf-light { background: var(--khf-paper) !important; }
-.bg-khf-black { background: var(--khf-ink) !important; }
-.bg-khf-red { background: var(--khf-crimson) !important; }
-.group:hover { transform: translateY(-3px); }
+/* ==========================================
+   5. GENERAL SECTIONS
+========================================== */
 
-/* 6 ─ GALLERY ALBUMS (one album per event — src/pages/gallery.js) ─────── */
-.album {
-  background: var(--khf-white);
-  border: 1px solid var(--khf-line);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: box-shadow .2s ease, transform .2s ease;
+section {
+  scroll-margin-top: 100px;
 }
-.album:hover { box-shadow: 0 10px 24px rgba(0,0,0,.1); }
-.album[open] { grid-column: 1 / -1; box-shadow: 0 12px 28px rgba(0,0,0,.14); }
-.album summary { display: block; cursor: pointer; list-style: none; }
-.album summary::-webkit-details-marker { display: none; }
 
-.album-cover { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--khf-ink); overflow: hidden; }
-.album-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.album:hover .album-cover img { transform: scale(1.05); }
-.album-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--khf-cream); font-size: 13px; opacity: .8; }
-.album-count {
-  position: absolute; right: 10px; bottom: 10px;
-  background: rgba(32,42,39,.85); color: var(--khf-white);
-  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  padding: 4px 10px; border-radius: 999px;
+[id] {
+  scroll-margin-top: 96px;
 }
-.album-title { display: block; padding: 12px 14px 0; color: var(--khf-maroon); font-size: 16px; font-weight: 800; line-height: 1.25; }
-.album-meta { display: block; padding: 2px 14px 14px; color: var(--khf-muted); font-size: 12px; }
 
-.album-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; }
-.album-photos a { display: block; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: var(--khf-photo-bg); }
-.album-photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-.album-photos a:hover img { transform: scale(1.06); }
+.bg-khf-light {
+  background: #f5f6f4 !important;
+}
 
-/* 7 ─ MOTION ──────────────────────────────────────────────────────────── */
-@keyframes khf-page-in { from { opacity: 0 } to { opacity: 1 } }
-@keyframes khf-rise { from { opacity: 0; transform: translateY(26px) } to { opacity: 1; transform: translateY(0) } }
+/* Dark sections */
 
-@media (prefers-reduced-motion: no-preference) {
-  main { animation: khf-page-in .3s ease both; }
+.bg-khf-black {
+  background: #202a27 !important;
+}
 
-  /* cards fade and rise as they scroll into view (browsers that support it) */
-  @supports (animation-timeline: view()) {
-    .card, .panel, .fixture {
-      animation-name: khf-rise;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 75%;
-    }
+/* ==========================================
+   6. NATIONAL TEAM CARDS
+========================================== */
+
+.group:hover {
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   7. NEWSLETTER
+========================================== */
+
+.bg-khf-red {
+  background: #bb1028 !important;
+}
+
+/* ==========================================
+   8. TABLES ON SMALL SCREENS
+========================================== */
+
+@media (max-width: 640px) {
+  .table-mini {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-mini th,
+  .table-mini td {
+    white-space: nowrap;
   }
 }
 
+/* ==========================================
+   9. RESPONSIVE DESIGN
+========================================== */
+
+/* Small tablets / large phones */
+
+@media (max-width: 1024px) {
+
+  section:has(.hero-slide) h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .page-hero {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+}
+
+/* Phones */
+
+@media (max-width: 768px) {
+
+  section:has(.hero-slide) {
+    min-height: 600px;
+    min-height: 85svh;
+  }
+
+  section:has(.hero-slide) .hero-slide {
+    background-position: center !important;
+  }
+
+  section:has(.hero-slide) > .absolute.inset-0[class*="bg-gradient-to-r"] {
+    background: linear-gradient(
+      90deg,
+      rgba(12,12,12,.76),
+      rgba(12,12,12,.42)
+    ) !important;
+  }
+
+  section:has(.hero-slide) .container-x {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  section:has(.hero-slide) .container-x > p:first-child {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: clamp(2.2rem, 10vw, 4rem);
+    letter-spacing: -1px;
+  }
+
+  section:has(.hero-slide) .container-x > p:not(:first-child) {
+    font-size: 16px;
+  }
+
+  section:has(.hero-slide) .btn-ghost {
+    padding: 12px 18px;
+    font-size: 14px;
+    min-height: 46px;
+  }
+
+  .container-x {
+    width: 94%;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  /* stop iOS zooming when a field is focused */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .page-hero {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 480px) {
+
+  .container-x {
+    width: 92%;
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: clamp(2rem, 11vw, 3rem);
+  }
+
+  section:has(.hero-slide) .container-x {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    padding-left: 0.9rem;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  .table-mini th {
+    font-size: 10px;
+  }
+
+  .table-mini td {
+    font-size: 13px;
+  }
+}
+
+/* Short landscape phones (e.g. phone turned sideways) */
+
+@media (max-height: 520px) and (orientation: landscape) {
+
+  section:has(.hero-slide) {
+    min-height: 480px;
+  }
+
+  section:has(.hero-slide) .container-x {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  #mainNav:not(.hidden) {
+    max-height: calc(100dvh - 60px);
+  }
+}
+
+/* Wide screens (desktop / TV) — keep lines readable, don't stretch endlessly */
+
+@media (min-width: 1600px) {
+
+  .container-x {
+    max-width: 1360px;
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: 6.25rem;
+  }
+}
+
+/* ==========================================
+   10. TOUCH + MOTION POLISH
+========================================== */
+
+/* On touch screens, don't leave hover lifts "stuck" after a tap */
+
+@media (hover: none) {
+
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  section:has(.hero-slide) .btn-ghost:hover,
+  .group:hover {
+    transform: none;
+  }
+
+  .btn:active,
+  section:has(.hero-slide) .btn-ghost:active {
+    transform: scale(.98);
+  }
+
+  .btn-primary:active {
+    background: #8f0c23;
+  }
+
+  .btn-ghost:active,
+  section:has(.hero-slide) .btn-ghost:active {
+    background: #8f0c23 !important;
+  }
+
+  header nav a:hover {
+    background: transparent;
+  }
+
+  header nav a:active {
+    background: rgba(255,255,255,.2);
+  }
+}
+
+/* Gentle page fade when the router swaps content (purely decorative) */
+
+@keyframes khf-page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: khf-page-in .3s ease both;
+  }
+}
+
+/* Respect users who ask for less motion */
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+
+  html {
+    scroll-behavior: auto;
+  }
+
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
-  .group:hover { transform: none; }
-  main { animation: none; }
-}
 
-/* 8 ─ RESPONSIVE ──────────────────────────────────────────────────────── */
-
-/* phones + small tablets: the menu opens as a scrollable panel */
-@media (max-width: 1023px) {
-  #mainNav:not(.hidden) {
-    position: absolute; top: 100%; left: 0; right: 0; z-index: 70;
-    display: flex; flex-direction: column; align-items: stretch; gap: 4px;
-    padding: 10px max(16px, env(safe-area-inset-left, 0px)) 16px max(16px, env(safe-area-inset-right, 0px));
-    max-height: calc(100dvh - 76px);
-    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
-    background: linear-gradient(180deg, var(--khf-maroon-mid), var(--khf-maroon-bright));
-    border-bottom: 4px solid var(--khf-crimson);
-    border-radius: 0 0 14px 14px;
-    box-shadow: 0 18px 34px rgba(0,0,0,.28);
+  .group:hover {
+    transform: none;
   }
-  #mainNav:not(.hidden) a {
-    display: flex; align-items: center; width: 100%; min-height: 48px;
-    padding: 10px 14px; font-size: 16px; border-radius: 10px; white-space: normal;
+
+  main {
+    animation: none;
   }
-  #mainNav:not(.hidden) a.active,
-  #mainNav:not(.hidden) a[aria-current="page"] { background: var(--khf-crimson) !important; }
 }
 
-/* laptops just above the breakpoint: keep the links on one tidy row */
-@media (min-width: 1024px) and (max-width: 1280px) {
-  header nav a { font-size: 14px; padding: 8px 9px; }
+/* ==========================================
+   11. BIGGER HEADINGS
+   Page titles (Gallery, Statistics, …) and the
+   homepage "KENYA HANDBALL FEDERATION" heading
+   run large and stretch to the right.
+========================================== */
+
+.page-hero h1 {
+  font-size: clamp(2.75rem, 4.2vw + 1.2rem, 6.25rem);
+  line-height: .95;
+  letter-spacing: -1.5px;
+  max-width: none;          /* no cap — the title runs across to the right edge */
 }
 
-@media (max-width: 1024px) {
-  section:has(.hero-slide) h1 { letter-spacing: var(--home-title-tracking-tablet); }
-  .page-hero { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+section:has(.hero-slide) h1 {
+  font-size: clamp(2.8rem, 8.5vw, 8rem);
+  max-width: none;          /* let the headline stretch across the hero */
 }
+
+section:has(.hero-slide) .container-x > p:first-child {
+  font-size: clamp(14px, .5vw + 12px, 20px);
+  letter-spacing: 5px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+}
+
+/* tablets and large phones */
 
 @media (max-width: 768px) {
-  section:has(.hero-slide) { min-height: 600px; min-height: 85svh; }
-  section:has(.hero-slide) > .absolute.inset-0[class*="bg-gradient-to-r"] {
-    background: linear-gradient(90deg, rgba(12,12,12,.76), rgba(12,12,12,.42)) !important;
+
+  .page-hero h1 {
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
   }
-  section:has(.hero-slide) .container-x { padding-top: 48px; padding-bottom: 48px; }
-  section:has(.hero-slide) h1 { letter-spacing: var(--home-title-tracking-phone); }
-  section:has(.hero-slide) .container-x > p:not(:first-child) { font-size: var(--hero-lead-size-sm); }
-  section:has(.hero-slide) .btn-ghost { padding: 12px 18px; font-size: 14px; min-height: 46px; }
 
-  .container-x { width: 94%; }
-  .panel { padding: 15px; }
-  input, select, textarea { font-size: 16px; }   /* stops iOS zooming on focus */
-
-  .page-hero { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-  .page-hero::after { background-image: var(--page-hero-scrim-phone); }
+  section:has(.hero-slide) h1 {
+    font-size: clamp(2.4rem, 10vw, 4.5rem);
+  }
 }
 
-@media (max-width: 640px) {
-  .table-mini { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .table-mini th, .table-mini td { white-space: nowrap; }
-}
+/* keep the big titles tidy on small phones */
 
 @media (max-width: 480px) {
-  .container-x { width: 92%; }
-  section:has(.hero-slide) .container-x { padding-top: 40px; padding-bottom: 40px; }
-  .page-hero h1 { letter-spacing: var(--page-title-tracking-sm); }
 
-  .btn { min-height: 48px; padding-left: 1.1rem; padding-right: 1.1rem; }
-  .section-title { padding-left: .9rem; }
-  .panel { padding: 14px; border-radius: 10px; }
-  .card { border-radius: 10px; }
-  .table-mini th { font-size: 10px; }
-  .table-mini td { font-size: 13px; }
+  .page-hero h1 {
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+    letter-spacing: -.5px;
+  }
+
+  section:has(.hero-slide) h1 {
+    font-size: clamp(2rem, 11vw, 3rem);
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+}
+
+/* ==========================================
+   12. GALLERY ALBUMS  (one album per event)
+   Used by src/pages/gallery.js
+========================================== */
+
+.album {
+  background: #ffffff;
+  border: 1px solid #e9dfe5;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.album:hover {
+  box-shadow: 0 10px 24px rgba(0,0,0,.10);
+}
+
+/* an open album spreads across the whole row so its photos are easy to see */
+.album[open] {
+  grid-column: 1 / -1;
+  box-shadow: 0 12px 28px rgba(0,0,0,.14);
+}
+
+.album summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+}
+
+.album summary::-webkit-details-marker {
+  display: none;
+}
+
+.album-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #202a27;
+  overflow: hidden;
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.album:hover .album-cover img {
+  transform: scale(1.05);
+}
+
+.album-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5e7ef;
+  font-size: 13px;
+  opacity: .8;
+}
+
+.album-count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(32,42,39,.85);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.album-title {
+  display: block;
+  padding: 12px 14px 0;
+  color: #64133f;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.album-meta {
+  display: block;
+  padding: 2px 14px 14px;
+  color: #7a6a75;
+  font-size: 12px;
+}
+
+/* the photos shown once an album is opened */
+
+.album-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+.album-photos a {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3eef1;
+}
+
+.album-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.album-photos a:hover img {
+  transform: scale(1.06);
 }
 
 @media (min-width: 640px) {
-  .album-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .album-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 1024px) {
-  .album-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-/* short landscape phones */
-@media (max-height: 520px) and (orientation: landscape) {
-  section:has(.hero-slide) { min-height: 480px; }
-  section:has(.hero-slide) .container-x { padding-top: 32px; padding-bottom: 32px; }
-  #mainNav:not(.hidden) { max-height: calc(100dvh - 60px); }
-}
-
-/* wide screens: keep lines readable instead of stretching forever */
-@media (min-width: 1600px) {
-  .container-x { max-width: 1360px; }
-}
-
-/* touch screens: don't leave hover lifts stuck after a tap */
-@media (hover: none) {
-  .btn-primary:hover,
-  .btn-ghost:hover,
-  section:has(.hero-slide) .btn-ghost:hover,
-  .group:hover { transform: none; }
-  .btn:active, section:has(.hero-slide) .btn-ghost:active { transform: scale(.98); }
-  .btn-primary:active { background: var(--khf-crimson-dark); }
-  .btn-ghost:active, section:has(.hero-slide) .btn-ghost:active { background: var(--khf-crimson-dark) !important; }
-  header nav a:hover { background: transparent; }
-  header nav a:active { background: rgba(255,255,255,.2); }
+  .album-photos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
