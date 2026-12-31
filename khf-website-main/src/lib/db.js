@@ -25,11 +25,24 @@
 
 /* Where the PHP file lives. document.baseURI keeps this working even when the
    site is in a subfolder (https://yoursite.com/khf/ → https://yoursite.com/khf/api/data.php) */
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 const API_URL = new URL('api/data.php', document.baseURI).href;
 
 /* Short in-memory cache so one page visit = one request, not ten.
    An edit in the admin panel shows up within CACHE_MS (20 s), or on the next page load. */
-const CACHE_MS = 20_000;
+/*const CACHE_MS = 20_000;
 let cache = null;
 let cachedAt = 0;
 
@@ -54,14 +67,14 @@ async function fetchData() {
 
 /* Forget the cached copy — call after saving something in the admin panel
    (not needed for the PHP admin pages, they are separate browser pages). */
-export function clearDataCache() {
+/*export function clearDataCache() {
   cache = null;
   cachedAt = 0;
 }
 
 /* ------------------------------------------------------------ loadData ---- */
 
-export async function loadData() {
+/*export async function loadData() {
   const d = await fetchData();
 
   const competitions = d.competitions ?? [];
@@ -76,7 +89,7 @@ export async function loadData() {
   const gallery = galleryAlbums.flatMap((a) => a.photos ?? []);
 
   /* helpers — same names and behaviour as in the old data.js */
-  const clubBySlug = Object.fromEntries(clubs.map((c) => [c.slug, c]));
+ /* const clubBySlug = Object.fromEntries(clubs.map((c) => [c.slug, c]));
   const competitionBySlug = Object.fromEntries(competitions.map((c) => [c.slug, c]));
 
   const getClub = (slug) => clubBySlug[slug] ?? null;
@@ -97,3 +110,4 @@ export async function loadData() {
     getClub, getCompetition, getClubsByLeague, getStandings, getFixturesByComp,
   };
 }
+*/
