@@ -165,9 +165,9 @@ export default function home() {
       <div class="grid gap-6 md:grid-cols-3">
         ${['Kenya Senior Men', 'Kenya Senior Women', 'Junior & Youth'].map((t, i) => {
           const imgs = [
-            'https://images.unsplash.com/photo-1547347298-4074fc3086f0?w=800&q=80',
-            'https://images.unsplash.com/photo-1552667466-07770ae110d0?w=800&q=80',
-            'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&q=80',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5a9pA9F3j-Uq8Qr5LNK5YxxQdXFhlg5NI7OaUF_pGiA&s=10',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDA4K7WbsDNmUf3QamowshpQkbwL55j_nE8yPk1rq6aQ&s',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLelbx3GbRyh32LrT46u5MeE5vfsob6va7qOH7NEK7rQ&s=10',
           ];
           const slugs = ['senior-men', 'senior-women', 'junior'];
           return `
@@ -193,9 +193,9 @@ export default function home() {
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         ${[
-          { img: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&q=80', t: 'Match Highlights: Nairobi United vs Mombasa HC' },
-          { img: 'https://images.unsplash.com/photo-1552667466-07770ae110d0?w=800&q=80', t: "Interview: Coach on Women's League Growth" },
-          { img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80', t: 'Grassroots: School Handball Festival' },
+          { img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLq4Z08X_kUYC5dV8FsqDgxV5fbWVsCP2CyCUiXbbkUQ&s=10', t: 'Match Highlights: Nairobi water vs cerials' },
+          { img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfs4voNdJ47G84UhhzOqpglWYbIruWNZXrP9ag9te7Tw&s=10', t: "Interview: Coach on Women's League Growth" },
+          { img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-2ba19pCkmrCwMtvkd1CgLktEdaVTYwJpq1gs62mlBQ&s=10', t: 'Grassroots: School Handball Festival' },
         ].map(m => `
           <div class="group cursor-pointer">
             <div class="relative aspect-video rounded-xl overflow-hidden bg-cover bg-center" style="background-image:url('${m.img}')">
